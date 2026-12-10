@@ -49,7 +49,9 @@ python scripts/verify.py G1          # ... through G8
 
 Fashion-MNIST downloads automatically via torchvision (cached in `data/fmnist/`,
 gitignored). Determinism: across two independent full re-runs every scientific
-metric was bit-identical; only wall-clock latency varied.
+metric was bit-identical; only wall-clock latency varied (the first run's full
+record is bundled as `results/metrics_run1.json` — the two files differ only in
+`latency_s`).
 
 ## Results (excerpt)
 
@@ -85,6 +87,7 @@ scripts/generate_figures.py  # 4 pure-code figures + programmatic layout audit
 scripts/verify.py            # the 8 gates (G1..G8)
 results/experimental_protocol.md  # pre-registered hypotheses + falsification tests
 results/metrics.json         # all 85 run records + per-condition summaries
+results/metrics_run1.json    # first-run record; determinism diff vs metrics.json: latency_s only
 results/layout_audit.json    # figure overlap/clip audit (0/0)
 data/lacuna/                 # discovery provenance: hypotheses, verified sources, raw MCP JSON
 data/lacuna/digest.md        # human-readable discovery digest
@@ -113,8 +116,10 @@ GATES.md                     # gate definitions + evidence
   (coherent but cognitively unavailable, per Artiles et al. 2026).
 - **Pre-registration:** `results/experimental_protocol.md` frozen before any
   experiment; falsification criteria quoted verbatim in the paper (§3.4).
-- **Citations:** all nine sources verified via Lacuna `get_paper` (arXiv/DOI
-  where they exist); see `paper/main.tex` bibliography.
+- **Citations:** eight papers verified via Lacuna `get_paper` (arXiv/DOI where
+  they exist); S9 (Fashion-MNIST) is a standard dataset citation with no
+  Lacuna-linked record (see `dataset_note` in `data/lacuna/proposals_and_sources.json`).
+  Bibliography: `paper/main.tex`.
 
 ## License
 

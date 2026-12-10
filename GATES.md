@@ -27,7 +27,7 @@ Scope: End-to-end autonomous research mission: calibrate hardware, discover and 
 - [x] G5: results/metrics.json exists; >=3 conditions x >=3 seeds; every run record has finite accuracy/loss, positive wall-clock latency, and recorded peak memory; no NaN/missing values anywhere
   CHECK: .venv/Scripts/python.exe scripts/verify.py G5
   EXPECT: G5 PASS
-  EVIDENCE: 2026-12-10 verify.py G5 -> "G5 PASS: 7 conditions x 5+ seeds, 35 runs" (all values finite; peak memory 832.77 MB via psutil peak_wset; scientific metrics bit-identical across two independent full re-runs)
+  EVIDENCE: 2026-12-10 verify.py G5 -> "G5 PASS: 7 conditions x 5+ seeds, 35 runs" (all values finite; peak memory 832.77 MB via psutil peak_wset; scientific metrics bit-identical across two independent full re-runs — first-run record bundled as results/metrics_run1.json, diff vs results/metrics.json is latency_s only)
 
 - [x] G6: paper/figures contains fig1-fig4 as both .pdf and .png, each file >=10KB, and results/layout_audit.json reports zero overlapping text labels and zero clipped axes
   CHECK: .venv/Scripts/python.exe scripts/verify.py G6
