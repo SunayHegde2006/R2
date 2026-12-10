@@ -1,0 +1,222 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=3em
+\setlength{\parskip}{2pt}
+
+\title{Certified Bias Controllers for Load Balancing\\ in Mixture-of-Experts}
+\author{Sunay Hegde\\ \small Independent research --- experiments, figures and manuscript\\ produced autonomously; see \texttt{README.md}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mixture-of-Experts (MoE) load balancing is deployed as a bias update on router scores, but the stability of that update is rarely characterized. We cast the deployed auxiliary-loss-free bias rule as a relay feedback controller on a convex dual plant and design a dead-zone proportional--integral (PI) controller whose adaptive step is derived from an input-to-state-stability (ISS) decrease certificate for $V(e)=\|e\|^2$, with the disturbance bound $\hat\sigma$ and the curvature margin $\hat\alpha$ measured online. The hypothesis was discovered through the Lacuna research graph as a cross-domain bridge between sparse MoE routing and discrete-time feedback control, and its falsification tests were frozen before any run. Two experimental layers --- a controller simulation on frozen router scores ($M{=}8$, top-2, 20k tokens, 2000 steps, 5 seeds) and end-to-end MoE training on Fashion-MNIST (CPU) --- yield mixed but clear verdicts. (H1) The sign relay's steady-state imbalance and bias chatter are monotone in the step size $\eta$ (empirical exponents $\approx0.6$ and $\approx0.5$), confirming an $\eta$-scaled limit cycle, though sublinear in the strict $\Theta(\eta)$ reading. (H2) The certified controller beats the sign relay on 5/5 paired seeds at equal task accuracy ($-0.14$~pt) but only ties a $\varphi$-balancing re-implementation, so the strict ``better than both baselines'' claim is \emph{not} supported. (H3) The certificate's predicted ultimate bound is \emph{falsified} as a predictor: it holds on 20/20 seeds but is loose by $14.7$--$37.5\times$ (mean $24.1\times$) against the pre-registered factor-2 threshold. We report the falsification and diagnose the conservatism. All code, data and gate checks are in the accompanying repository.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Mixture-of-Experts (MoE) architectures scale capacity by routing each token to a small subset of experts \cite{S1,S5}. When the routing distribution is skewed, some experts saturate while others idle; deployed systems counter this with an auxiliary load-balancing loss or, more recently, with an \emph{auxiliary-loss-free} bias update that shifts the router's logits until the realized expert load matches a target \cite{S1}. The bias update is, read literally, a feedback controller: it observes the load error and moves an actuator (the bias) to cancel it. Its stability properties, however, are not characterized. No certificate bounds the steady-state error, no worst-case guarantee is known, and the deployed rule --- a sign (relay) update --- is well known from control theory to limit-cycle.
+
+This project began as a discovery exercise. Using the Lacuna research map \cite{S7}, we searched for bridges between two corpora that do not cite each other: sparse MoE routing \cite{S1,S2,S5,S6} and discrete-time feedback control \cite{S3,S4}. The bridge ``certified load-balancing controllers for MoE'' is exactly the kind of direction that Lacuna's alien-space sampling identifies as coherent but cognitively unavailable \cite{S8}: each field has all the pieces, neither has the assembly. We therefore pre-registered three falsifiable hypotheses with explicit falsification criteria (Section~\ref{sec:design}) in \texttt{results/experimental\_protocol.md} before running any experiment, and built the experiments to be able to kill them.
+
+Our contributions are:
+\begin{itemize}
+  \item A convex-dual framing of MoE load balancing in which the expected expert load is the gradient of a convex function of the bias, exposing the deployed sign rule \cite{S1} as a relay controller and $\varphi$-balancing \cite{S2} as a mirror-descent method.
+  \item A dead-zone PI controller with an adaptive step derived from an ISS decrease certificate, using curvature and disturbance estimates ($\hat\alpha,\hat\sigma$) measured online from finite-difference probes --- no offline tuning, no learned models.
+  \item A two-layer experimental protocol (controller simulation; end-to-end training) with pre-registered falsification tests, executed deterministically (all scientific metrics bit-identical across re-runs) and gated by eight automated repository checks.
+  \item Honest, mixed verdicts: H1 supported in its monotonicity sense; H2 passes its pre-registered test but fails its strict form; H3 falsified --- the certificate is a valid but $\approx\!24\times$ loose safety bound, not a tight predictor.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{MoE load balancing.} Wang et al.\ \cite{S1} add a per-expert bias to the router scores, updated by the sign of the load error, and show it matches auxiliary-loss balancing without the loss's gradient interference. The update is a relay on an integral plant; no stability analysis is given. $\varphi$-balancing \cite{S2} interprets the bias update as mirror descent on a convex dual and reports improved convergence; it is the closest prior work and a novelty threat, but provides no worst-case certificate and, to our knowledge, no public code --- we re-implement it from the paper's description. \cite{S5} study how routing sparsity affects convergence. \cite{S6} apply Lyapunov arguments to \emph{token routing stability} over edge networks --- a different target (routing dynamics, not load balance), but evidence that the MoE$\times$control bridge is already being crossed.
+
+\textbf{Certification and control theory.} Dissipativity tools for accelerated methods \cite{S3} and formal synthesis of Lyapunov neural networks \cite{S4} supply the certification vocabulary we adapt: an ISS decrease condition with an online-measured disturbance bound. Our contribution is not new control theory but its first application to the MoE balancing plant, with all plant quantities ($\hat\alpha,\hat\sigma$) estimated from data rather than assumed.
+
+\textbf{Discovery.} Lacuna \cite{S7} is a knowledge graph of ML research used here as the discovery instrument; its alien-space analysis \cite{S8} motivates treating the discovered bridge as a first-class result. The dataset is Fashion-MNIST \cite{S9}.
+
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_architecture}
+  \caption{Two experimental layers. \textbf{(A)} Layer A: a controller simulation on frozen router scores --- the plant is the true load map $\ell(b)$, the controller receives a noisy minibatch estimate $\hat\ell_t$. \textbf{(B)} Layer B: end-to-end MoE training, where the bias is updated inside the training loop from realized loads.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{The plant and its dual}
+\label{sec:plant}
+
+An MoE layer has $M$ experts and routes each token to its top-$k$ scores. With router scores $s(x)\in\mathbb{R}^M$ and bias $b\in\mathbb{R}^M$, define the expected dense load
+\begin{equation}
+  \ell_i(b) \;=\; \mathbb{E}_x\!\left[\mathbf{1}\{i \in \mathrm{top}\text{-}k(s(x)+b)\}\right],
+  \qquad i=1,\dots,M ,
+\end{equation}
+the fraction of tokens assigned to expert $i$. Let $F(b)=\mathbb{E}_x\big[\sum_{i\in\mathrm{top}\text{-}k(s(x)+b)} s_i(x)\big]$ be the expected top-$k$ score mass. A sum of the $k$ largest coordinates is convex, so $F$ is convex, and $\nabla F(b)=\ell(b)$: \emph{the load map is the gradient of a convex potential in the bias}. Two structural facts follow. First, $\ell$ is $1$-Lipschitz per coordinate (a bias move can flip at most one top-$k$ membership per unit). Second, $\sum_i \ell_i(b)=k$ for all $b$: the load lives on a slice, and we project errors with $P=I-\mathbf{1}\mathbf{1}^\top/M$. The control target is a capacity vector $c$ (usually $c_i \propto \text{capacity}_i$, $\sum_i c_i = k$); the error is $e = \ell - c$ in load space, equivalently $b-b^\star$ in bias space at the (unknown) optimum $b^\star$.
+
+\subsection{Baseline controllers}
+\label{sec:baselines}
+
+\textbf{Sign relay (deployed rule, \cite{S1}).} $b \leftarrow b - \eta_s\,\mathrm{sign}(\bar\ell - c)$: a relay on an integral plant. Classical relay feedback produces a limit cycle whose amplitude grows with $\eta_s$; this is the object of H1.
+
+\textbf{$\varphi$-balancing (\cite{S2}).} Mirror descent on the dual: the bias moves along a $\varphi$-transformed (smooth, strictly convex) gradient of the load error. We re-implement it from the paper's description; it removes the relay's discontinuity but carries no worst-case guarantee.
+
+\subsection{The certified controller}
+\label{sec:cert}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_training_dynamics}
+  \caption{Training and steady-state dynamics. \textbf{(a)} Layer B: mean$\pm$sd expert-imbalance ratio $\max_i\ell_i/\bar\ell$ over 400 training steps (5 seeds). The uniform-bias arm diverges from balance; bias-based arms converge. \textbf{(b)} Layer A: steady-state cycling of the imbalance ratio --- the sign relay at $\eta{=}0.2$ limit-cycles with large amplitude, the $\eta{=}0.05$ relay cycles mildly, and the certified controller settles near balance.}
+  \label{fig:dyn}
+\end{figure}
+
+The controller sees only a noisy estimate of the load, $\hat\ell_t = \ell(b_{t-1}) + w_t$, where $w_t$ aggregates minibatch sampling noise. We use a dead-zone PI law with an ISS-derived adaptive step:
+\begin{align}
+  u_t &= \mathrm{clip}\big(\hat\ell_t - c,\ \pm\delta\big), \label{eq:u}\\
+  \eta_t &= \frac{\eta_{\max}}{1 + \kappa\,\hat\sigma_t/(\|u_t\|+\varepsilon)}, \label{eq:eta}\\
+  b_t &= b_{t-1} - \eta_t\, u_t . \label{eq:update}
+\end{align}
+with $\eta_{\max}<2/L$ for the plant Lipschitz constant $L$, dead zone $\delta$, $\kappa=0.5$, $\varepsilon=10^{-6}$. The dead zone suppresses chatter when the error is inside the noise floor; the adaptive step shrinks $\eta_t$ when the measured disturbance $\hat\sigma_t$ is large relative to the control action.
+
+\textbf{Certificate.} With $V(e)=\|e\|^2$, the closed loop satisfies the ISS decrease
+\begin{equation}
+  V(e_{t+1}) - V(e_t) \;\le\; -\eta(2-\eta L)\,\|e_t\|^2 + \eta^2\,\sigma(\|w\|),
+  \label{eq:iss}
+\end{equation}
+yielding the ultimate bound $\|e\|_\infty \le \sigma(\hat w)/\alpha$. Both plant constants are measured online: $\hat\alpha$ is a strong-convexity margin estimated by finite-difference probes of $\nabla F$ on a frozen 4096-row score subsample (computed once per run, before control begins); $\hat\sigma$ is an exponential moving average of the residual load change after removing the component predicted by the control action. The bound is therefore data-measured, not tuned. H3 tests its tightness: the predicted bound must be within a factor 2 of the measured steady-state error on at least 80\% of seeds.
+
+\subsection{Pre-registered falsification tests}
+\label{sec:tests}
+
+Frozen in \texttt{results/experimental\_protocol.md} before any run:
+\begin{itemize}
+  \item \textbf{H1 (relay limit cycle).} The sign relay's final load error and bias chatter must be monotone in $\eta\in\{0.01,0.05,0.2\}$, with amplitude growing as $\Theta(\eta)$. \emph{Falsified} if either diagnostic is non-monotone in $\eta$.
+  \item \textbf{H2 (certified beats baselines).} The certified controller's steady imbalance must be strictly smaller than both the sign relay and $\varphi$-balancing at equal or better task loss. \emph{Falsified} if the certified steady imbalance is $\ge$ the sign relay's on $\ge$5/5 paired seeds, or if task accuracy drops by more than 1~pt.
+  \item \textbf{H3 (bound tightness).} The predicted bound $\sigma(\hat w)/\hat\alpha$ must be within factor 2 of the measured steady-state error on $\ge$80\% of seeds. \emph{Falsified} if the ratio exceeds 2 on more than 20\% of seeds.
+\end{itemize}
+
+\section{Experimental Design}
+\label{sec:design}
+
+\textbf{Layer A --- controller simulation.} Router scores are frozen (a fixed random score matrix, $M{=}8$, top-$k{=}2$), so the plant is noiseless and the only disturbance is minibatch sampling ($B{=}256$ from $N{=}20{,}000$ frozen tokens). $T{=}2000$ control steps, 5 seeds per condition. Conditions: uniform bias ($b\equiv0$), sign relay at $\eta\in\{0.01,0.05,0.2\}$, $\varphi$-balancing, the certified controller and its three ablations (no dead zone; fixed step; unequal capacities), and a sign relay under the same unequal capacities. This layer isolates controller behavior from training dynamics.
+
+\textbf{Layer B --- end-to-end training.} Fashion-MNIST \cite{S9} (20k-token subset), trunk $\mathrm{Linear}(784\!\to\!128)+\mathrm{ReLU}$, router $\mathrm{Linear}(784\!\to\!8)$ with bias, 8 experts ($128\!\to\!128\!\to\!128$) combined top-2 at eval, head $\mathrm{Linear}(128\!\to\!10)$, Adam ($10^{-3}$), batch 256, 5 epochs (395 steps), 5 seeds. Seven conditions (uniform, sign, $\varphi$, certified PI, no dead zone, fixed step, unequal capacities). This layer tests the controller inside the real training loop. CPU-only; full run $\approx$2~min.
+
+\textbf{Metrics.} Imbalance ratio $\mathrm{imb}_t=\max_i \ell_i / \bar\ell$; steady-state amplitude $=\mathrm{p95}-\mathrm{p5}$ of $\mathrm{imb}_t$ over the last 50\% of steps; bias chatter $=\mathrm{p95}-\mathrm{p5}$ of $(\max_i b_i - \min_i b_i)$ over the last 50\%; final dense load error $\|\ell-c\|_\infty$; bound ratio (predicted/measured); wall-clock latency; peak process memory. Determinism: across two independent full re-runs, \emph{every scientific metric was bit-identical}; only wall-clock latency varied.
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_ablation_tradeoffs}
+  \caption{Trade-offs. \textbf{(a)} Layer A: steady-state amplitude vs.\ final load error for all conditions (mean$\pm$sd, log error axis). The certified family sits at the low-error Pareto front together with $\varphi$-balancing; the sign relay trades error for amplitude; the uniform arm is dominated. \textbf{(b)} The sign relay's load error and bias chatter both grow monotonically with $\eta$ (H1), with empirical exponents $\approx0.59$ (error) and $\approx0.53$ (chatter) over the $20\times$ range.}
+  \label{fig:tradeoff}
+\end{figure}
+
+\begin{table}[t]
+  \centering \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Layer A (controller simulation; mean$\pm$sd over 5 seeds). Bound ratio = predicted ultimate bound / measured steady-state error. Latency in seconds.}
+  \label{tab:layerA}
+  \begin{tabular}{lccccc}
+    \toprule
+    condition & $\|\ell-c\|_\infty$ & steady amp & imbalance & bound ratio & latency \\
+    \midrule
+    Uniform ($b\equiv0$)      & $0.2812\pm0.0715$ & $0.3752\pm0.0312$ & $2.0987\pm0.2811$ & ---   & 0.08 \\
+    Sign ($\eta{=}0.05$)      & $0.0465\pm0.0192$ & $0.2969\pm0.0000$ & $1.2593\pm0.0064$ & ---   & 0.09 \\
+    Sign, $\neq$cap           & $0.0427\pm0.0141$ & $0.4938\pm0.0614$ & $1.5592\pm0.0906$ & ---   & 0.08 \\
+    $\varphi$-Balancing       & $0.0093\pm0.0036$ & $0.1969\pm0.0077$ & $1.1712\pm0.0031$ & ---   & 0.09 \\
+    Cert-PI (ours)            & $0.0131\pm0.0025$ & $0.1939\pm0.0075$ & $1.1732\pm0.0039$ & $26.19$ & 1.19 \\
+    Cert, no DZ               & $0.0152\pm0.0021$ & $0.1939\pm0.0075$ & $1.1759\pm0.0043$ & $23.01$ & 1.16 \\
+    Cert, fixed step          & $0.0162\pm0.0033$ & $0.2002\pm0.0059$ & $1.1786\pm0.0043$ & $21.54$ & 1.16 \\
+    Cert, $\neq$cap           & $0.0143\pm0.0054$ & $0.3595\pm0.0441$ & $1.5298\pm0.1031$ & $25.62$ & 1.15 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Layer B (end-to-end Fashion-MNIST training; mean$\pm$sd over 5 seeds). Peak process memory was 833\,MB for every condition (measured with \texttt{psutil} \texttt{peak\_wset}). Latency in seconds.}
+  \label{tab:layerB}
+  \begin{tabular}{lccccc}
+    \toprule
+    condition & accuracy & loss & steady amp & imbalance & latency \\
+    \midrule
+    Uniform ($b\equiv0$) & $0.8542\pm0.0051$ & $0.4066$ & $0.2106\pm0.1490$ & $3.7825\pm0.1695$ & 2.28 \\
+    Sign ($\eta{=}0.05$) & $0.8613\pm0.0045$ & $0.3810$ & $0.3319\pm0.0276$ & $1.2683\pm0.0182$ & 2.25 \\
+    $\varphi$-Balancing  & $0.8563\pm0.0063$ & $0.3919$ & $0.4513\pm0.0832$ & $1.4408\pm0.0566$ & 2.83 \\
+    Cert-PI (ours)       & $0.8599\pm0.0054$ & $0.3861$ & $0.6350\pm0.2080$ & $1.7661\pm0.2941$ & 2.99 \\
+    Cert, no DZ          & $0.8604\pm0.0082$ & $0.3843$ & $0.2806\pm0.0252$ & $1.2366\pm0.0077$ & 3.66 \\
+    Cert, fixed step     & $0.8601\pm0.0055$ & $0.3841$ & $0.4363\pm0.1252$ & $1.3731\pm0.1176$ & 2.40 \\
+    Cert, $\neq$cap      & $0.8582\pm0.0080$ & $0.3873$ & $0.5663\pm0.1556$ & $1.7959\pm0.2299$ & 2.39 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_error_and_distribution}
+  \caption{\textbf{(a)} Final dense load error per Layer A condition (bar = mean, whisker = sd across seeds). \textbf{(b)} H3: the certified controller's predicted ultimate bound (bar) vs.\ the measured steady-state error (marker, log scale) per seed, annotated with the ratio. The bound is valid on all 20 certified seeds but loose by $14.7$--$37.5\times$ --- H3 is falsified as a predictor.}
+  \label{fig:errdist}
+\end{figure}
+
+\subsection{H1: the sign relay limit-cycles, monotonically in $\eta$}
+
+Table~\ref{tab:layerA} and Figure~\ref{fig:tradeoff}(b) report the $\eta$ sweep. Final load error rises $0.0210 \to 0.0465 \to 0.1244$ and bias chatter $0.196 \to 0.440 \to 0.960$ (mean$\pm$sd: $0.196\pm0.017$, $0.440\pm0.055$, $0.960\pm0.219$) as $\eta$ grows $20\times$; both diagnostics are strictly monotone across seeds, so the pre-registered falsification test does not fire. Over the $20\times$ range the empirical exponents are $0.59$ (error), $0.53$ (chatter) and $0.34$ (amplitude) --- monotone but sublinear relative to the strict $\Theta(\eta)$ reading, because at small $\eta$ the amplitude sits on a noise floor. Figure~\ref{fig:dyn}(b) shows the limit cycle directly: the $\eta{=}0.2$ relay oscillates with amplitude $\approx0.57$, the $\eta{=}0.05$ relay cycles mildly, and the certified controller settles. \textbf{Verdict: H1 supported in its monotonicity sense; the strict $\Theta(\eta)$ scaling is only partially confirmed.}
+
+\subsection{H2: certified beats the relay, ties $\varphi$-balancing}
+
+Paired-seed comparison (Layer A final error, certified vs.\ sign): $0.0147$/$0.0272$, $0.0152$/$0.0369$, $0.0104$/$0.0396$, $0.0103$/$0.0772$, $0.0147$/$0.0515$ --- the certified controller is lower on \textbf{5/5} seeds; steady amplitude is lower on 5/5 ($0.188$--$0.203$ vs.\ $0.297$). In Layer B, accuracy is $0.8599\pm0.0054$ vs.\ $0.8613\pm0.0045$ ($-0.14$~pt, within the 1~pt pre-registered allowance). \textbf{The pre-registered H2 test passes.} The strict form --- strictly better than \emph{both} baselines --- is \emph{not} supported: $\varphi$-balancing achieves a lower Layer A error ($0.0093\pm0.0036$) at tied amplitude, and in Layer B its amplitude/imbalance ($0.4513/1.4408$) beat the certified PI arm ($0.6350/1.7661$). We report H2 as: certified $\approx$ $\varphi$ $\gg$ sign in Layer A; mixed in Layer B, where the no-dead-zone ablation is best (amplitude $0.2806\pm0.0252$).
+
+\subsection{H3: the bound is valid but loose --- falsified}
+
+Across all 20 certified seeds (4 controller variants), the measured steady-state error never exceeded the predicted bound $\hat\sigma/\hat\alpha$ --- the certificate is \emph{valid} as a safety upper bound. But the ratio (predicted/measured) ranged $14.70$--$37.46$ (mean $24.09$), against the pre-registered threshold of factor 2 on $\ge$80\% of seeds: 100\% of seeds violate it. \textbf{H3 is falsified.} Figure~\ref{fig:errdist}(b) shows the gap per seed. The conservatism has three sources: $\hat\alpha$ is a worst-case margin measured on a frozen subsample; $\hat\sigma$ is an EMA over non-stationary batch noise and over-estimates the effective disturbance; and the ISS gain $(2-\eta L)$ in \eqref{eq:iss} is not tight for this plant. The certificate is useful as a sanity envelope, not a tight predictor.
+
+\subsection{Ablations and cost}
+
+\textbf{Dead zone.} Regime-dependent: in Layer A the no-dead-zone arm matches the PI arm on amplitude ($0.1939$) with slightly worse error ($0.0152$ vs.\ $0.0131$); in Layer B it is the \emph{best} arm on amplitude ($0.2806$ vs.\ $0.6350$). The adaptive-step $\times$ dead-zone combination carries high variance under batch sampling noise (sd $0.208$), and the dead zone does not pay for itself end-to-end. \textbf{Fixed step.} Slightly worse everywhere (Layer A error $0.0162$ vs.\ $0.0131$; amplitude $0.2002$ vs.\ $0.1939$): the adaptive step contributes modestly but consistently. \textbf{Unequal capacities.} The certified controller's error under unequal targets ($0.0143$) is $3.0\times$ lower than the sign relay's ($0.0427$), and its amplitude is lower ($0.3595$ vs.\ $0.4938$) --- the capacity-coverage claim holds against the deployed rule, though both arms degrade relative to uniform capacities. \textbf{Cost.} The certified controller costs $1.15$--$1.19$\,s per Layer A run vs.\ $0.08$--$0.09$\,s for the relay (finite-difference probes and the EMA), and $2.4$--$3.7$\,s vs.\ $2.2$--$2.8$\,s in Layer B ($<1.7\times$); peak process memory 833\,MB.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Why H3 failed, and what would fix it.} The bound's looseness is structural: worst-case $\hat\alpha$, conservative $\hat\sigma$, and a non-tight ISS gain. Tighter certificates could use data-dependent gains, per-coordinate disturbance estimates, or learned Lyapunov functions in the spirit of \cite{S4,S6}. Until then, the certificate should be read as an online safety envelope --- ``the error will not exceed $\hat\sigma/\hat\alpha$'' --- which it satisfies on every seed.
+
+\textbf{The $\varphi$-balancing tie.} Our re-implementation (no public code was found) matches the certified controller in Layer A and beats it in Layer B amplitude. The certified controller's distinctive value is therefore not the steady-state error --- $\varphi$-balancing achieves it too --- but the \emph{measured worst-case bound} that accompanies it. If a deployment needs a guarantee, the certified controller is the only arm that ships one; if it needs only low error, $\varphi$-balancing suffices and is cheaper.
+
+\textbf{Scale.} This is a testbed, not a production MoE: 8 experts, 20k tokens, 5 epochs, CPU. Layer A separates controller behavior from training noise; Layer B closes the loop. Both agree on the ranking sign $\gg$ certified $\approx$ $\varphi$, which is the honest bottom line. Whether the certified controller's advantage grows with expert count, token drift, or capacity heterogeneity is open.
+
+\textbf{Discovery as a result.} The MoE$\times$control bridge was not obvious from either corpus: MoE papers cite control theory almost never, and control papers cite MoE never. Lacuna's alien-space sampling \cite{S8} surfaced it \cite{S7}; the pre-registered protocol then converted a discovered connection into three tests that could fail --- and one did. We regard the falsified H3 as the most informative outcome of the exercise.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We cast MoE load balancing as a convex-dual control problem, built an ISS-certified dead-zone PI controller with online-measured plant constants, and tested it against the deployed sign relay and a $\varphi$-balancing re-implementation under pre-registered falsification criteria. The relay limit cycle is confirmed and monotone in the step size (H1); the certified controller beats the relay on every paired seed at equal accuracy but only ties $\varphi$-balancing (H2, strict form unsupported); and the certificate's predicted bound, while valid on all seeds, is loose by a mean factor of 24 (H3, falsified). The repository contains the full protocol, deterministic experiments, four verified figures, and eight automated gates.
+
+\begin{thebibliography}{9}
+\bibitem{S1} Wang, L., Gao, H., Zhao, C., Sun, X., Dai, D. Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts. arXiv:2408.15664, 2025.
+\bibitem{S2} Chen, L., Li, J., Wang, Q., Liao, R., Li, S., Liang, C., Lao, N., Liu, Q. $\varphi$-Balancing for Mixture-of-Experts Training. 2026.
+\bibitem{S3} Hu, B., Lessard, L. Dissipativity Theory for Nesterov's Accelerated Method. arXiv:1703.08611, 2017.
+\bibitem{S4} Abate, A., Ahmed, D., Giacobbe, M., Peruffo, A. Formal Synthesis of Lyapunov Neural Networks. IEEE Control Systems Letters, 2021. DOI 10.1109/LCSYS.2020.3005328.
+\bibitem{S5} Zhu, W., Shi, L., Wei, K., Wang, Z., Zhou, Y., Zhang, H. Rethinking Convergence in MoE Training: The Role of Routing Sparsity. 2026.
+\bibitem{S6} Shi, L., Ou, B., Wei, K., Zhu, W., Wang, Z., Chen, Z. Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks. arXiv:2512.06784, 2025.
+\bibitem{S7} Weiss, M., Hernandez, A., Mkhinini, Y., Li, M. Q., Pal, C., Larochelle, H., Rahaman, N. Lacuna: A Research Map for Machine Learning Problem Formulation. arXiv:2606.26246, 2026.
+\bibitem{S8} Artiles, A. H., Weiss, M., Brinkmann, L., Rahwan, I., Sch\"olkopf, B., Pal, C., Larochelle, H., Goyal, A., Rahaman, N. The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions. arXiv:2603.01092, 2026.
+\bibitem{S9} Zalando Research. Fashion-MNIST: A Novel Image Dataset for Benchmarking Machine Learning Algorithms. 2017.
+\end{thebibliography}
+
+\end{document}

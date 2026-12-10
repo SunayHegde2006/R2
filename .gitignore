@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Dataset cache (re-downloaded by torchvision; see reproduce.sh)
+data/fmnist/
+
+# LaTeX build intermediates (main.pdf and main.tex are tracked)
+paper/*.aux
+paper/*.log
+paper/*.out

@@ -1,0 +1,15 @@
+cff-version: "1.2.0"
+message: "If you use this code, data or paper, please cite it as below."
+title: "Certified Bias Controllers for Load Balancing in Mixture-of-Experts"
+authors:
+  - family-names: Hegde
+    given-names: Sunay
+date-released: "2026-12-10"
+version: "1.0.0"
+license: MIT
+keywords:
+  - mixture-of-experts
+  - load balancing
+  - feedback control
+  - lyapunov certification
+  - reproducibility
