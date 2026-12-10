@@ -4,17 +4,17 @@ OWNS: data/**, src/**, results/**, paper/**, scripts/**, GATES.md, README.md, re
 
 Scope: End-to-end autonomous research mission: calibrate hardware, discover and verify a cross-domain hypothesis via Lacuna MCP, run multi-seed local experiments, generate 4 pure-code figures, compile a LaTeX paper PDF, and package a publication-ready git repo.
 
-- [ ] G1: All eight required Python packages import cleanly inside .venv (Python 3.13)
+- [x] G1: All eight required Python packages import cleanly inside .venv (Python 3.13)
   CHECK: .venv/Scripts/python.exe scripts/verify.py G1
   EXPECT: G1 PASS
   EVIDENCE: 2026-12-10 verify.py G1 -> "G1 PASS: torch 2.15.0+cpu cuda False" (all 8 packages import in Python 3.13 venv)
 
-- [ ] G2: TeX toolchain present: pdflatex and bibtex run and report versions
+- [x] G2: TeX toolchain present: pdflatex and bibtex run and report versions
   CHECK: .venv/Scripts/python.exe scripts/verify.py G2
   EXPECT: G2 PASS
   EVIDENCE: 2026-12-10 verify.py G2 -> "G2 PASS: pdflatex + bibtex runnable" (TeX Live 2026)
 
-- [ ] G3: data/lacuna/proposals_and_sources.json exists, is valid JSON, holds >=5 fully-inspected hypotheses, >=3 source papers with verified identifiers (arXiv/DOI/URL + title), and >=2 linked datasets/resources with URLs
+- [x] G3: data/lacuna/proposals_and_sources.json exists, is valid JSON, holds >=5 fully-inspected hypotheses, >=3 source papers with verified identifiers (arXiv/DOI/URL + title), and >=2 linked datasets/resources with URLs
   CHECK: .venv/Scripts/python.exe scripts/verify.py G3
   EXPECT: G3 PASS
   EVIDENCE: 2026-12-10 verify.py G3 -> "G3 PASS: 6 hypotheses, 8 papers, 2 resources" (raw MCP JSON preserved in data/lacuna/raw/)
@@ -39,7 +39,7 @@ Scope: End-to-end autonomous research mission: calibrate hardware, discover and 
   EXPECT: G7 PASS
   EVIDENCE: 2026-12-10 verify.py G7 -> "G7 PASS: main.pdf 689KB, log clean" (8 pages; zero ! errors, zero undefined citations/references, zero overfull hboxes; all four figures included via \includegraphics)
 
-- [ ] G8: Repo package complete: README.md embeds all four .png figures, requirements.txt non-empty, CITATION.cff parses as YAML with title+authors, reproduce.sh exists, git repo has >=1 commit and a clean working tree
+- [x] G8: Repo package complete: README.md embeds all four .png figures, requirements.txt non-empty, CITATION.cff parses as YAML with title+authors, reproduce.sh exists, git repo has >=1 commit and a clean working tree
   CHECK: .venv/Scripts/python.exe scripts/verify.py G8
   EXPECT: G8 PASS
-  EVIDENCE: pending
+  EVIDENCE: 2026-12-10 verify.py G8 -> "G8 PASS: all present" (README embeds 4 PNGs; requirements.txt 12 pinned deps; CITATION.cff valid YAML; reproduce.sh present; git repo on main with commits 8065963 + a55789c, clean tree)
