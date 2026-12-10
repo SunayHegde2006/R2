@@ -1,0 +1,221 @@
+{
+  "type": "paper",
+  "id": "art_9d42315864c224ca1628291bfd789533",
+  "context_key": "paper:art_9d42315864c224ca1628291bfd789533",
+  "title": "$\\phi$-Balancing for Mixture-of-Experts Training",
+  "url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training/md",
+  "summary_markdown": "# $\\phi$-Balancing for Mixture-of-Experts Training\n\n## Introduction: The \"Lazy Expert\" Problem\nMixture-of-Experts (MoE) architectures are the driving force behind scaling Large Language Models (LLMs) efficiently. By activating only a fraction of their massive parameter count for any given token, MoEs keep inference costs manageable while expanding model capacity. However, they suffer from the \"lazy expert\" problem: routers often send tokens to a small subset of experts, leaving the rest untrained and wasting valuable model capacity.\n\nTo counter this, researchers typically employ a \"load-balancing loss\" (such as the one used in ST-MoE) that forces an even distribution of tokens within each mini-batch. The authors of this paper argue that this heuristic approach is fundamentally flawed. Mini-batches are noisy and unrepresentative of the entire dataset. Forcing perfect balance at the batch level actively hinders experts from specializing in specific domains, such as mathematics or code, because they are forced to handle a bit of everything simultaneously.\n\n## The Solution: $\\phi$-Balancing\nTo address the limitations of batch-level heuristics, the authors introduce **$\\phi$-balancing**, a principled framework that shifts the focus from balancing individual batches to balancing the *population* (the entire dataset).\n\n### Methodology\nThe core of $\\phi$-balancing relies on mathematical grounding rather than heuristics, operating through four key mechanisms:\n\n1. **Population-Level Objective:** The method defines a global objective based on a strictly convex potential function, $\\phi$, applied to the expected routing distribution across the entire data distribution.\n2. **Convex Duality:** Because the entire dataset cannot be processed at once, the authors use convex duality to transform this global minimization problem into a min-max game. This decouples the long-term estimation of expert load from immediate model updates.\n3. **Mirror Descent and EMA:** The researchers derive a simple online algorithm using mirror descent. In practice, this means the model maintains an Exponential Moving Average (EMA) of expert loads.\n4. **Auxiliary Loss:** The traditional Switch-style loss is replaced by the dot product of the current batch probabilities and the gradient of the potential function $\\phi$ applied to the historical EMA.\n\nWhile various potential functions were explored (including Euclidean and $\\ell_p$ norms), **Negative Shannon Entropy** proved most effective. It acts as a \"soft barrier\" that aggressively penalizes the model for ignoring underutilized experts.\n\n## Key Insights\n* **Historical Context Matters:** The \"aha moment\" of the paper is that the router should prioritize experts that have been historically under-utilized, rather than forcing artificial balance on the current batch.\n* **Emergent Specialization:** By relaxing strict per-batch balancing, experts are free to specialize. The paper demonstrates sharper domain-to-expert preferences (e.g., distinct experts for GitHub code versus ArXiv papers) compared to ST-MoE baselines.\n* **Smoothness and Stability:** Operating entirely in a smooth probability space—rather than relying on non-differentiable, discrete token counts—leads to more stable training dynamics.\n* **The \"Price\" of an Expert:** Intuitively, the dual variables in the framework act as a \"congestion cost.\" If an expert is overused, its price increases, naturally encouraging the router to distribute tokens elsewhere.\n\n## Experimental Validation and Results\nThe researchers rigorously tested $\\phi$-balancing across pre-training (Gemma models on the C4 dataset, scaling from 111M to 986M active parameters) and fine-tuning on state-of-the-art MoE backbones (DeepSeek-MoE-16B, DeepSeek-V2-Lite, and Moonlight-16B-A3B). Evaluation covered seven diverse benchmarks, including Math500, GSM8K, HumanEval, BBH, and LiveBench.\n\n* **Performance Boosts:** On the Moonlight-16B-A3B architecture, $\\phi$-balancing improved Math500 accuracy from 64.8% to **66.2%** and HumanEval (code) from 73.2% to **75.9%**.\n* **Superior Balance:** The method achieved a significantly lower Gini coefficient, indicating much more uniform expert utilization over the long run.\n* **Robustness:** Gains held steady across varying model sizes, expert counts (up to 256), and routing granularities.\n* **Win Rate:** In fine-tuning experiments across 21 different setups, $\\phi$-balancing achieved state-of-the-art results in over 80% of cases, consistently outperforming standard Switch-style and recent loss-free balancing methods.\n\n## Limitations and Future Directions\nThe authors note that while negative entropy worked best in their tests, different potential functions might suit different data regimes or architectures. Additionally, the current framework assumes homogeneous expert capacities; adapting $\\phi$-balancing for heterogeneous experts (where some are larger or faster) remains an open challenge. Finally, scheduling \"routing noise\" based on the $\\phi$-balancing state could further improve expert exploration.\n\nOverall, $\\phi$-balancing offers a rare combination in deep learning: a mathematically rigorous theoretical foundation that translates into a simpler, highly effective, and low-overhead algorithm for training massive MoE models.",
+  "conference": "ICML 2026 regular",
+  "year": 2026,
+  "published_date": "2026-05-14",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Lizhang Chen",
+      "id": "aut_a3a2e4b2b57a4847850a3f75a2b7b24e",
+      "url": "https://lacuna.tiptreesystems.com/author/lizhang-chen"
+    },
+    {
+      "name": "Jonathan Li",
+      "id": "aut_aa1bfe4adf7c411c8ccb36a0044828f5",
+      "url": "https://lacuna.tiptreesystems.com/author/jonathan-li-dwkn"
+    },
+    {
+      "name": "Qi Wang",
+      "id": "aut_6710b627005741329ecb41ad9d2d7263",
+      "url": "https://lacuna.tiptreesystems.com/author/qi-wang-wp4h"
+    },
+    {
+      "name": "Runlong Liao",
+      "id": "aut_477991c0916d43458df7a23f62c7c9f6",
+      "url": "https://lacuna.tiptreesystems.com/author/runlong-liao"
+    },
+    {
+      "name": "Shuozhe Li",
+      "id": "aut_a2f8ae8b89074ef18b178e8479602ade",
+      "url": "https://lacuna.tiptreesystems.com/author/shuozhe-li"
+    },
+    {
+      "name": "Chen Liang",
+      "id": "aut_99a9ca2b053249148001eccae3a5a9b4",
+      "url": "https://lacuna.tiptreesystems.com/author/chen-liang-ghk2"
+    },
+    {
+      "name": "Ni Lao",
+      "id": "aut_e3dd23ffa7f745aebcd1377425f1a524",
+      "url": "https://lacuna.tiptreesystems.com/author/ni-lao"
+    },
+    {
+      "name": "qiang liu",
+      "id": "aut_2e6ea7b5d9734815a3a7a48c2007655f",
+      "url": "https://lacuna.tiptreesystems.com/author/qiang-liu-m32e"
+    }
+  ],
+  "identifiers": {
+    "openreview_url": "https://openreview.net/forum?id=DZbzIOguz4",
+    "pdf_url": "https://openreview.net/pdf/e0255bdff5550d28e08a01aa04fbad45693e3fc8.pdf",
+    "accepted": true,
+    "source": "openreview"
+  },
+  "figures": [],
+  "benchmarks": [
+    {
+      "id": "bmk_7fe554219dee3e4f",
+      "slug": "seven-benchmark-average",
+      "name": "Seven-benchmark average",
+      "url": "https://lacuna.tiptreesystems.com/benchmark/seven-benchmark-average",
+      "paper_count": 27,
+      "this_paper": [
+        {
+          "method": "φ-balancing (Ours)",
+          "metric": "Average performance across benchmarks",
+          "value": "76.07",
+          "numeric_value": 76.07,
+          "unit": null,
+          "split": null,
+          "regime": "fine-tuned",
+          "role": "proposed"
+        },
+        {
+          "method": "ST-MoE",
+          "metric": "Average performance across benchmarks",
+          "value": "73.37",
+          "numeric_value": 73.37,
+          "unit": null,
+          "split": null,
+          "regime": "fine-tuned",
+          "role": "baseline"
+        }
+      ],
+      "corpus_best": {
+        "id": "art_96ded7eab20fd8195158003dc349c71a",
+        "url": "https://lacuna.tiptreesystems.com/work/bridging-interleaved-multi-modal-reasoning-as-a-unified",
+        "type": "paper",
+        "unit": null,
+        "year": 2026,
+        "split": null,
+        "title": "Bridging Interleaved Multi-Modal Reasoning as a Unified Decision Process",
+        "value": "65.19",
+        "method": "BRAID",
+        "metric": "Average accuracy (Avg.)",
+        "regime": null,
+        "paper_id": "art_96ded7eab20fd8195158003dc349c71a",
+        "metric_key": "accuracy",
+        "numeric_value": 65.19,
+        "published_date": "2026-07-01",
+        "higher_is_better": true
+      },
+      "top_papers": [
+        {
+          "id": "art_96ded7eab20fd8195158003dc349c71a",
+          "url": "https://lacuna.tiptreesystems.com/work/bridging-interleaved-multi-modal-reasoning-as-a-unified",
+          "type": "paper",
+          "unit": null,
+          "year": 2026,
+          "split": null,
+          "title": "Bridging Interleaved Multi-Modal Reasoning as a Unified Decision Process",
+          "value": "65.19",
+          "method": "BRAID",
+          "metric": "Average accuracy (Avg.)",
+          "regime": null,
+          "paper_id": "art_96ded7eab20fd8195158003dc349c71a",
+          "metric_key": "accuracy",
+          "numeric_value": 65.19,
+          "published_date": "2026-07-01",
+          "higher_is_better": true
+        },
+        {
+          "id": "art_c8df88723868c5154553970e0512fdb0",
+          "url": "https://lacuna.tiptreesystems.com/work/hmora-making-llms-more-effective-with-hierarchical-mixture",
+          "type": "paper",
+          "unit": null,
+          "year": 2025,
+          "split": null,
+          "title": "HMoRA: Making LLMs More Effective with Hierarchical Mixture of LoRA Experts",
+          "value": "63.72",
+          "method": "HMoRA MoRA block, top-k routing, with auxiliary loss Laux",
+          "metric": "Avg accuracy",
+          "regime": null,
+          "paper_id": "art_c8df88723868c5154553970e0512fdb0",
+          "metric_key": "accuracy",
+          "numeric_value": 63.72,
+          "published_date": "2025-01-01",
+          "higher_is_better": true
+        },
+        {
+          "id": "art_d3b2e22f1a0f00dadef9b85572f727f4",
+          "url": "https://lacuna.tiptreesystems.com/work/d-3-mopd-adaptive-dynamic-domain-scheduling",
+          "type": "paper",
+          "unit": null,
+          "year": 2026,
+          "split": null,
+          "title": "D$^3$-MOPD: Adaptive Dynamic Domain ScheDuling for Efficient Multi-Teacher Distillation",
+          "value": "62.3",
+          "method": "D$^3$-MOPD (Qwen3.6-35B-A3B student)",
+          "metric": "average accuracy",
+          "regime": null,
+          "paper_id": "art_d3b2e22f1a0f00dadef9b85572f727f4",
+          "metric_key": "accuracy",
+          "numeric_value": 62.3,
+          "published_date": "2026-08-01",
+          "higher_is_better": true
+        }
+      ]
+    }
+  ],
+  "presentation_artifact_id": "art_9d42315864c224ca1628291bfd789533",
+  "version_count": 2,
+  "versions": [
+    {
+      "membership_id": "pam_ed78408383049d878964e0712a2fbaf1",
+      "artifact_id": "art_9d42315864c224ca1628291bfd789533",
+      "title": "$\\phi$-Balancing for Mixture-of-Experts Training",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=DZbzIOguz4",
+      "source_label": "OpenReview",
+      "published_at": null,
+      "year": 2026,
+      "venue": "ICML 2026 regular",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_9d42315864c224ca1628291bfd789533",
+        "art_a5dec73f7dee48caaf2979fad0985858",
+        "art_fc471827419f748c4a8e5f447eaf0c72"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training"
+    },
+    {
+      "membership_id": "pam_13c961cd50159a7b0f72d7bac8187962",
+      "artifact_id": "art_e4ea14b671c622bcf92bc000142e35a3",
+      "title": "$ϕ$-Balancing for Mixture-of-Experts Training",
+      "descriptor": "paper",
+      "source_url": "https://arxiv.org/abs/2605.15403v1",
+      "source_label": "arXiv",
+      "published_at": null,
+      "year": 2026,
+      "venue": "arXiv",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": false,
+      "representation_artifact_ids": [
+        "art_e4ea14b671c622bcf92bc000142e35a3",
+        "art_17150495b3cc7d0ec2b4f3172365f58e"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training/version/art_e4ea14b671c622bcf92bc000142e35a3"
+    }
+  ],
+  "artifact_id": "art_9d42315864c224ca1628291bfd789533"
+}

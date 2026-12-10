@@ -1,0 +1,27 @@
+{
+  "query": "mixture of experts load balancing",
+  "type_filter": "cluster",
+  "total_results": 2,
+  "results": [
+    {
+      "type": "cluster",
+      "id": "12391",
+      "score": 1574.9211,
+      "title": "Load Balancing for Sparse Mixture of Experts",
+      "top_names": "expert load balancing expert load balancing loss balanced expert utilization load-balancing loss expert utilization balancing expert utilization regularization auxiliary routing loss uniform expert utilization balanced expert assignment gating regularization",
+      "n_concepts": 261,
+      "n_papers": 237,
+      "url": "https://lacuna.tiptreesystems.com/direction/load-balancing-for-sparse-mixture-of-experts-12391"
+    },
+    {
+      "type": "cluster",
+      "id": "12390",
+      "score": 161.3461,
+      "title": "Mitigating Expert Collapse in Sparse Mixture of Experts",
+      "top_names": "expert collapse expert load imbalance expert underutilization routing collapse expert utilization imbalance expert redundancy expert load balancing routing imbalance representation collapse expert specialization failure",
+      "n_concepts": 1325,
+      "n_papers": 1003,
+      "url": "https://lacuna.tiptreesystems.com/direction/mitigating-expert-collapse-in-sparse-mixture-of-experts-12390"
+    }
+  ]
+}

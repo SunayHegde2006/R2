@@ -1,0 +1,193 @@
+{
+  "type": "direction",
+  "id": 12390,
+  "cluster_id": 12390,
+  "context_key": "direction:12390",
+  "title": "Mitigating Expert Collapse in Sparse Mixture of Experts",
+  "url": "https://lacuna.tiptreesystems.com/direction/mitigating-expert-collapse-in-sparse-mixture-of-experts-12390",
+  "markdown_url": "https://lacuna.tiptreesystems.com/direction/mitigating-expert-collapse-in-sparse-mixture-of-experts-12390/md",
+  "summary_markdown": "# Mitigating Expert Collapse in Sparse Mixture of Experts\n\nSparsely activated Mixture-of-Experts (MoE) models offer a tantalizing promise: the ability to scale a neural network's parameter count by orders of magnitude without a corresponding increase in computational cost. Instead of passing an input token through a massive, dense feed-forward network, a gating mechanism—or router—dispatches each token to a small subset of specialized sub-networks, known as \"experts.\" \n\nHowever, when trained out of the box, this architecture suffers from a severe pathology: **expert collapse**. Left to its own devices, the learned routing mechanism naturally degrades into a state where a tiny fraction of available experts are overloaded with the vast majority of tokens, while the remaining experts sit idle or become entirely redundant. Understanding why this collapse happens, and how to prevent it, is essential to unlocking the true capacity of sparse models.\n\n## The Intuition Behind Routing Collapse\n\nTo understand why routers collapse, consider the state of an MoE model at the beginning of training. The router's weights are initialized randomly, meaning it dispatches tokens to experts essentially at random. \n\n```\n[Input Tokens] ---> [ Learned Router ] ---> [Expert 1] (Overloaded / \"Hot\")\n                                      ---> [Expert 2] (Dead / \"Cold\")\n                                      ---> [Expert 3] (Dead / \"Cold\")\n```\n\nBy pure statistical chance, one expert will receive slightly more tokens than the others, or it will happen to receive tokens that yield a cleaner gradient signal. As a result, this preferred expert updates its weights faster and becomes slightly more competent than its peers. The router quickly notices this competence and adjusts its gating logic to send even more tokens to this \"favorite\" expert. \n\nThis triggers a runaway, self-reinforcing feedback loop. The favored expert gets heavily trained and optimized, making it even more attractive to the router, while the neglected experts receive no data, starve, and become \"dead experts.\" As noted by [Carlos Riquelme](https://lacuna.tiptreesystems.com/author/aut_fafe459ff3c94ebbbb09355ebc0887c8) et al. in [Scaling Vision with Sparse Mixture of Experts](https://lacuna.tiptreesystems.com/paper/art_0090c695e8074afa97d75924b23af6af), managing this collapse is the central challenge of training sparse architectures.\n\n## The Dual Failure Modes: Starvation vs. Homogenization\n\nThe consequences of expert collapse manifest as a delicate tension between hardware efficiency and representation quality.\n\n### 1. Hardware Load Imbalance\nWhen the router funnels the majority of tokens to a handful of \"hot\" experts, the underlying distributed hardware suffers. In large-scale deployments, different experts are typically sharded across different physical GPUs. As [Mike Lewis](https://lacuna.tiptreesystems.com/author/mike-lewis) et al. demonstrate in [BASE Layers: Simplifying Training of Large, Sparse Models](https://lacuna.tiptreesystems.com/paper/art_5ca7481aa76346da90ae12792b4774c2), an uneven token distribution leads to severe hardware bottlenecks. The GPUs hosting the overloaded experts suffer from memory overflows and execution stalls, while the remaining GPUs sit idle, wasting massive amounts of available compute resource.\n\n### 2. Expert Homogenization\nTo prevent hardware starvation, early MoE designs introduced aggressive auxiliary load-balancing losses during training. These losses penalize the router if it deviates from a perfectly uniform distribution of tokens across experts. \n\nHowever, this introduces a secondary failure mode. If the balancing constraint is too rigid, the router is forced to distribute tokens indiscriminately to satisfy the loss function. As [Hongcan Guo](https://lacuna.tiptreesystems.com/author/hongcan-guo) et al. argue in [Advancing Expert Specialization for Better MoE](https://lacuna.tiptreesystems.com/paper/art_12e319efff5746f289130633a9943aa8), forcing every expert to handle a wide variety of disparate tokens prevents them from developing specialized functional niches. Instead, the experts learn nearly identical representations—a phenomenon termed \"expert homogenization\" by [Boan Liu](https://lacuna.tiptreesystems.com/author/aut_45ac296f3c41415e9adcac6ffb14c1f1) et al. in [Diversifying the Mixture-of-Experts Representation for Language Models with Orthogonal Optimizer](https://lacuna.tiptreesystems.com/paper/art_2631d69d98974e408f65b5d20b85b672). The model's effective parameter capacity collapses back down to that of a single dense layer, defeating the purpose of the MoE architecture.\n\n## Rethinking the Router: Algorithmic Solutions\n\nTo break out of the trap of starvation and homogenization, researchers have developed alternative routing paradigms that guarantee balance by design rather than relying on finicky auxiliary losses.\n\n### Inverting the Choice: Expert Choice Routing\nStandard MoE architectures rely on **Token Choice** routing, where each token independently selects its top-$k$ preferred experts. Because tokens act independently, they can easily bottleneck on a single popular expert. \n\n```\nToken Choice:  [Token A] ---> Chooses ---> [Expert 1] (Bottleneck)\n               [Token B] ---> Chooses ---> [Expert 1]\n\nExpert Choice: [Expert 1] ---> Chooses ---> [Token A, Token C] (Fixed Capacity)\n               [Expert 2] ---> Chooses ---> [Token B, Token D] (Fixed Capacity)\n```\n\nTo invert this dynamic, [Tianlin Liu](https://lacuna.tiptreesystems.com/author/tianlin-liu) et al. in [Routers in Vision Mixture of Experts: An Empirical Study](https://lacuna.tiptreesystems.com/paper/art_84ec9aad1a704a91a547f4dee99a2303) explore **Expert Choice** routing. Instead of tokens choosing experts, each expert is allocated a fixed capacity and chooses the top-$k$ tokens it is most qualified to process. Because every expert is forced to select a full batch of tokens, perfect load balancing is algorithmically guaranteed. This eliminates the need for auxiliary balancing losses entirely, allowing the experts to specialize deeply without interfering with the primary training objective, a benefit also leveraged by [Haotian Sun](https://lacuna.tiptreesystems.com/author/haotian-sun) et al. in [EC-DIT: Scaling Diffusion Transformers with Adaptive Expert-Choice Routing](https://lacuna.tiptreesystems.com/paper/art_e66d981b4cf047aaab64107d5fd31c09).\n\n### Routing as Linear Assignment\nAnother approach is to frame token routing as a classic constrained optimization problem. In [BASE Layers](https://lacuna.tiptreesystems.com/paper/art_5ca7481aa76346da90ae12792b4774c2), the authors formulate token allocation as a linear assignment problem. By solving this globally for an entire batch of tokens, the model mathematically guarantees that every expert receives an identical number of tokens, ensuring optimal hardware utilization while allowing the model to maximize its parameter capacity.\n\n### Deterministic Hashing\nAlternatively, one can bypass learned routing entirely to eliminate training instability. The authors of [Hash Layers For Large Sparse Models](https://lacuna.tiptreesystems.com/paper/art_d483f4567ce749c18db9e22904c17221) use a fixed, parameter-free hash function of the input token ID to determine its expert destination. While this completely prevents learned collapse, it introduces a different vulnerability: if the natural language data follows a highly skewed Zipfian distribution (where a few words appear vastly more often than others), certain experts will still face hardware utilization imbalances due to the underlying data distribution.\n\n## System-Level Adaptations and Post-Training Recovery\n\nWhen algorithmic adjustments during training are not enough, the underlying hardware infrastructure or post-training compression can mitigate the effects of collapse.\n\n### Dynamic Device Placement\nIf token routing is inherently unpredictable and data-dependent, the hardware layout can be adapted dynamically to match the workload. Frameworks like FlexMoE, developed by [Xiaonan Nie](https://lacuna.tiptreesystems.com/author/aut_37348b76733b43cca9a1796315e2261e) et al. in [FlexMoE: Scaling Large-scale Sparse Pre-trained Model Training via Dynamic Device Placement](https://lacuna.tiptreesystems.com/paper/art_d70823223aeb4d73bf5d83b6bd6bf8e0), monitor data traffic in real time. Instead of keeping experts statically bound to specific GPUs, the system dynamically duplicates and migrates \"hot\" experts across physical devices to balance the computational load on the fly.\n\n### Exploiting Redundancy Post-Training\nWhen a model finishes training with a degree of expert collapse or homogenization, it leaves behind a trail of underutilized or redundant parameters. Rather than wasting memory and compute on these modules during deployment, post-training techniques can reclaim efficiency. \n\nAs demonstrated in [Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models](https://lacuna.tiptreesystems.com/paper/art_5e6387f920e8415788008d177f100602), permanently pruning or dynamically skipping redundant experts can halve the memory footprint of an MoE model during inference with negligible impact on accuracy. Similarly, [Lei Liu](https://lacuna.tiptreesystems.com/author/lei-liu-p5m7) in [Enhanced Expert Merging for Mixture-of-Experts in Graph Foundation Models](https://lacuna.tiptreesystems.com/paper/art_718a71f7e4d64452a095afaa461c243d) shows that overlapping, homogenized experts can be mathematically compressed and merged into a single weight matrix. This achieves the streamlined efficiency of a dense model while preserving the collective knowledge base of the multi-expert ensemble.",
+  "n_papers": 1003,
+  "n_concepts": 1325,
+  "paper_list_total": 797,
+  "papers_url": "https://lacuna.tiptreesystems.com/api/v1/clusters/12390/papers?view=compact&limit=100",
+  "papers_csv_url": "https://lacuna.tiptreesystems.com/api/v1/clusters/12390/papers.csv",
+  "top_author_profiles": [
+    {
+      "name": "Tianlong Chen",
+      "id": "aut_f6fd2a2cf11e4cabad51b8ede2233c1a",
+      "url": "https://lacuna.tiptreesystems.com/author/tianlong-chen"
+    },
+    {
+      "name": "Shruti Bhosale",
+      "id": "aut_8015c1438e164d27aa9047169a9e0f55",
+      "url": "https://lacuna.tiptreesystems.com/author/shruti-bhosale"
+    },
+    {
+      "name": "Zhangyang Wang",
+      "id": "aut_061753b2bd684024b06cd8e917865b93",
+      "url": "https://lacuna.tiptreesystems.com/author/atlas-wang"
+    },
+    {
+      "name": "Giang Do",
+      "id": "aut_71c2fcc1652946f1b3ec32f2cea02688",
+      "url": "https://lacuna.tiptreesystems.com/author/giang-do"
+    },
+    {
+      "name": "Carlos Riquelme Ruiz",
+      "id": "aut_e6625bd88f2341999e47faea02293929",
+      "url": "https://lacuna.tiptreesystems.com/author/carlos-riquelme-ruiz"
+    },
+    {
+      "name": "Joan Puigcerver",
+      "id": "aut_863e6617d11b466b85a284734b643abc",
+      "url": "https://lacuna.tiptreesystems.com/author/joan-puigcerver"
+    },
+    {
+      "name": "Damai Dai",
+      "id": "aut_a877fad32e4a4840b38e2852c092ae9a",
+      "url": "https://lacuna.tiptreesystems.com/author/damai-dai"
+    },
+    {
+      "name": "Pingzhi Li",
+      "id": "aut_6e74064e008f43a99f59a4766d2e2cd0",
+      "url": "https://lacuna.tiptreesystems.com/author/pingzhi-li"
+    },
+    {
+      "name": "Huy Nguyen",
+      "id": "aut_22e51b0b70ba4b378902454065cd9054",
+      "url": "https://lacuna.tiptreesystems.com/author/huy-nguyen-3utb"
+    },
+    {
+      "name": "Hung Le",
+      "id": "aut_15202115c9a74172ae995e54afbd1d80",
+      "url": "https://lacuna.tiptreesystems.com/author/hung-le-2wer"
+    }
+  ],
+  "papers": [
+    {
+      "id": "art_169778d6578f4053a8570394fb27a27c",
+      "url": "https://lacuna.tiptreesystems.com/work/l-3-large-lookup-layers-6yku",
+      "title": "$L^3$: Large Lookup Layers",
+      "year": 2026,
+      "conference": "icml"
+    },
+    {
+      "id": "art_a5dec73f7dee48caaf2979fad0985858",
+      "url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training",
+      "title": "$\\phi$-Balancing for Mixture-of-Experts Training",
+      "year": 2026,
+      "conference": "icml"
+    },
+    {
+      "id": "art_b3486eafdcea4f419ba6f3678601a9c4",
+      "url": "https://lacuna.tiptreesystems.com/work/aco-moe-lora-evolving-while-training-for-adapting",
+      "title": "ACO-MoE-LoRA: Evolving-while-Training for Adapting Segment Anything Model 2 to Specialized Domains",
+      "year": 2026,
+      "conference": "icml"
+    },
+    {
+      "id": "art_b17fdc24c023481a8308855303a75c86",
+      "url": "https://lacuna.tiptreesystems.com/work/aea-adaptive-expert-allocation-improves-sentence-embeddings",
+      "title": "AEA: Adaptive Expert Allocation Improves Sentence Embeddings from Mixture-of-Experts LLM",
+      "year": 2026,
+      "conference": "acl"
+    },
+    {
+      "id": "art_274ef86e8dafe5dbf05eb5c87d441d0e",
+      "url": "https://lacuna.tiptreesystems.com/work/afore-attention-ffn-disaggregation-with-overlapped",
+      "title": "AFORE: Attention-FFN Disaggregation with Overlapped Reconfiguration of Experts",
+      "year": 2026,
+      "conference": "arXiv"
+    }
+  ],
+  "authors": [
+    {
+      "id": "aut_f6fd2a2cf11e4cabad51b8ede2233c1a",
+      "name": "Tianlong Chen",
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "paper_hits": 15,
+      "url": "https://lacuna.tiptreesystems.com/author/tianlong-chen"
+    },
+    {
+      "id": "aut_8015c1438e164d27aa9047169a9e0f55",
+      "name": "Shruti Bhosale",
+      "affiliation": "Meta (United States)",
+      "paper_hits": 6,
+      "url": "https://lacuna.tiptreesystems.com/author/shruti-bhosale"
+    },
+    {
+      "id": "aut_061753b2bd684024b06cd8e917865b93",
+      "name": "Zhangyang Wang",
+      "affiliation": "The University of Texas at Austin",
+      "paper_hits": 8,
+      "url": "https://lacuna.tiptreesystems.com/author/atlas-wang"
+    },
+    {
+      "id": "aut_71c2fcc1652946f1b3ec32f2cea02688",
+      "name": "Giang Do",
+      "affiliation": "Deakin University",
+      "paper_hits": 8,
+      "url": "https://lacuna.tiptreesystems.com/author/giang-do"
+    },
+    {
+      "id": "aut_e6625bd88f2341999e47faea02293929",
+      "name": "Carlos Riquelme Ruiz",
+      "affiliation": "Google (United States)",
+      "paper_hits": 6,
+      "url": "https://lacuna.tiptreesystems.com/author/carlos-riquelme-ruiz"
+    }
+  ],
+  "related_directions": [
+    {
+      "id": 21478,
+      "title": "Conditional Computation via Sparse Mixture of Experts",
+      "n_papers": 1188,
+      "n_concepts": 1653,
+      "shared_papers": 19,
+      "url": "https://lacuna.tiptreesystems.com/direction/conditional-computation-via-sparse-mixture-of-experts-21478"
+    },
+    {
+      "id": 23507,
+      "title": "Memory Efficient Inference for Mixture of Experts Models",
+      "n_papers": 643,
+      "n_concepts": 785,
+      "shared_papers": 18,
+      "url": "https://lacuna.tiptreesystems.com/direction/memory-efficient-inference-for-mixture-of-experts-models-23507"
+    },
+    {
+      "id": 12391,
+      "title": "Load Balancing for Sparse Mixture of Experts",
+      "n_papers": 238,
+      "n_concepts": 262,
+      "shared_papers": 15,
+      "url": "https://lacuna.tiptreesystems.com/direction/load-balancing-for-sparse-mixture-of-experts-12391"
+    },
+    {
+      "id": 21476,
+      "title": "Dynamic Routing and Expert Specialization in Modular Architectures",
+      "n_papers": 1032,
+      "n_concepts": 1250,
+      "shared_papers": 8,
+      "url": "https://lacuna.tiptreesystems.com/direction/dynamic-routing-and-expert-specialization-in-modular-architectures-21476"
+    },
+    {
+      "id": 12590,
+      "title": "Diversity Regularization in Mixture of Experts Models",
+      "n_papers": 93,
+      "n_concepts": 115,
+      "shared_papers": 6,
+      "url": "https://lacuna.tiptreesystems.com/direction/diversity-regularization-in-mixture-of-experts-models-12590"
+    }
+  ],
+  "papers_truncated": true,
+  "authors_truncated": true,
+  "related_directions_truncated": true,
+  "kind_distribution": {
+    "finding": 21,
+    "problem": 260,
+    "mechanism": 1,
+    "principle": 7,
+    "limitation": 153
+  }
+}

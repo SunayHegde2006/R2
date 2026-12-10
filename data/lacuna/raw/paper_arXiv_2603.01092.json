@@ -1,0 +1,152 @@
+{
+  "type": "paper",
+  "id": "art_49c55e74a96879e152bca9992bb89c89",
+  "context_key": "paper:art_49c55e74a96879e152bca9992bb89c89",
+  "title": "The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+  "url": "https://lacuna.tiptreesystems.com/work/the-alien-space-of-science",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/the-alien-space-of-science/md",
+  "summary_markdown": "## TL;DR\n\nThe paper breaks 16,068 LLM papers (NeurIPS, ICLR, ICML, ACL, EMNLP and other major venues, 2017 to 2025) into 273 \"idea atoms\", so every paper, and every candidate idea, becomes a set of atoms. It then trains two models on them. The Coherence Model is a 42.8M-parameter transformer trained on papers as sequences of atoms, basically a language model whose tokens are ideas. The Cognitive-Availability Model is a dual encoder trained on the publication histories of 39,791 researchers, which predicts where each person could plausibly go next. Candidate combinations are scored with both, weighting unavailability over coherence (70/30): you want ideas that go together well, but that no one is positioned to propose.\n\n## What Problem Does This Paper Address?\n\nResearchers inherit concepts, methods, collaborators and intuitions that make some directions easy to imagine and others effectively invisible. Two ideas can be equally plausible in light of the literature yet differ sharply in whether anyone is likely to propose them. Large language models used for ideation inherit this bias: asked for novel ideas, they tend to interpolate between fashionable concepts and return to the same motifs, both within and across models.\n\nThe authors separate two questions that are usually conflated:\n\n* **Coherence**: do the components of an idea fit together well enough to support a research contribution?\n* **Cognitive availability**: is the current research community positioned to come up with this combination?\n\nLLM ideation tends to produce ideas that make sense and that everyone is already positioned to propose; random recombination produces ideas nobody is positioned to propose, but that rarely make sense. The paper targets the region in between: high coherence, low availability.\n\n## Methods\n\n![Overview of the Alien Science Sampling pipeline](figure:art_2fa132c53cbd4fc29307cf95cac14cdd)\n\nThe pipeline has four parts.\n\n1. **Idea atoms.** Each paper is compressed into a methodological summary, from which an LLM extracts short, self-contained *conceptual units* (a technique, mechanism, objective or evaluation procedure, and why it matters). Units are embedded with bge-large-en-v1.5, reduced with UMAP and clustered with HDBSCAN; each cluster is summarized into a canonical description. The result is a vocabulary of **273 idea atoms**, with each paper represented as a sparse set of atoms (3.38 on average).\n2. **Coherence model.** An autoregressive Transformer treats atoms as tokens and is trained on papers' atom sets under random orderings. A combination's coherence score is its length-normalized log-likelihood: high when the atoms plausibly co-occur in one paper.\n3. **Availability model.** Availability is modeled as author–idea compatibility. Each author's repertoire of atoms is split into a held-out query subset and its complement; a set encoder and an author encoder are trained contrastively (symmetric InfoNCE) so that the two disjoint views of the same author match. Because the author encoder never sees the query atoms, the model cannot succeed through raw overlap and must learn which atoms belong together within a research trajectory. A candidate combination's availability is the median similarity to its top-matching authors among 39,791 training authors, so a single prolific generalist cannot make an idea \"available\" on their own.\n4. **Alien sampling.** All 3,353,896 three-atom combinations are scored. Within-pool z-scores are blended as $F_\\beta = (1-\\beta)\\,z_C + \\beta\\,z_U$, where $z_U$ is unavailability; the paper uses $\\beta = 0.7$, chosen by an originality–coherence sweep. The top combinations are passed, with their atom descriptions, to a decoder LLM that writes a short research-idea sketch using every atom.\n\n![Two-encoder contrastive training for cognitive availability](figure:art_21f8d7db701644018f030921184dd860)\n\nThe two scorers (a 42.8M-parameter Transformer and a dual encoder) are trained from scratch in a few hours and rank all 3.35M candidate triples in under 15 minutes without calling an LLM. The LLM is used only at the start, to distill papers into atoms, and at the end, to write up the selected combinations.\n\n## Datasets\n\n* **Corpus:** 16,068 peer-reviewed papers on large language models from NeurIPS, ICLR, ICML and major NLP and AI conferences, 2017–2025. The domain is restricted so that availability can be estimated from near-complete coverage of the relevant author community.\n* **Baselines:** Claude Opus 4.7 and Gemini 3.1 Pro, each given the full atom catalogue and asked for novel yet feasible combinations, either in 300 independent calls or in a single batch that sees its whole output; plus uniform random sampling. Every method produces 300 three-atom combinations, and all are decoded by the same model (Claude Opus 4.7) with the same prompt.\n* **Temporal split:** for the forecasting test, the vocabulary (191 atoms) and both models are rebuilt from pre-2025 papers only, and 2025 papers are used purely for evaluation.\n\nCode: [github.com/alejandrohdez00/alien-space-of-science](https://github.com/alejandrohdez00/alien-space-of-science)\n\n## Key Insights and Ideas\n\n![Interpretability motifs in initial ideas and final reports](figure:art_2b6a1cf2bbbab47fa7476613813a455d)\n\n* **LLM ideation collapses toward familiar attractors.** Both LLM baselines pick sparse autoencoders as their most frequent atom: it appears in 42.67% of Claude Opus 4.7's independently sampled ideas and 25.67% of Gemini 3.1 Pro's, while Alien's most frequent atom appears in 6.67%. The pull grows during automated research: after an autoresearch loop, interpretability motifs rise from 2 of 10 Claude ideas to 8 of 10 reports (Gemini 4 to 5 of 10), while Alien stays at 0 of 10.\n* **Plausibility and availability are different axes.** An idea need not be speculative to be novel; it can simply bridge concepts held by communities that rarely meet. Modeling the two separately lets a system search for coherence without inheriting the community's habits.\n* **Availability can be learned from what researchers publish.** The model generalizes to researchers it has never seen: for 3,186 authors who first appear in 2025, it matches each author to a combination they used across papers but never published together (AUC 0.656 author-to-combination, 0.673 combination-to-author), while atom-overlap baselines fall below chance. Author identity is what makes this work: the dual encoder separates combinations that appeared in papers from combinations supported only by researchers' separate repertoires with AUC 0.950, while a density model of the same sets without author input scores 0.445.\n\n![Generated ideas in embedding and score space](figure:art_93e972bc79d7730cbf07c0705a240daa)\n\n* **Learned scorers scale where prompting does not.** The 273-atom catalogue fits in one context window, which favors the LLM baselines; extending to all of AI gives roughly 30k atoms, where prompting must split the vocabulary across calls but the scorers' cost stays a one-time preprocessing step.\n\n## Key Results\n\n* **Recovering future research.** With every component frozen at 2024, the top 10,000 of 1,143,135 candidate triples (0.875%) recover 762 of 2,424 combinations that appear in 2025 papers, **35.9× chance**, using coherence alone. Weighting unavailability ($\\beta = 0.4$) shifts recovery toward strictly novel combinations, whose atoms never co-occurred before 2025: 40 recovered, **3.24× chance**, raising their share of hits from 3.8% to 8.8%. For example, Judge Decoding, an ICLR 2025 oral, rises from rank 1,489 to rank 1 of 1.14M at $\\beta = 0.5$–0.6, and Knowledge Entropy Decay, another ICLR 2025 oral, from rank 297 to 18 at $\\beta = 0.4$.\n\n![Frozen temporal validation](figure:art_827e484bd6997cec4b26dad75bca5db4)\n\n* **More diverse portfolios.** Alien's 300 ideas amount to 225.2 effectively distinct ideas (Vendi score), against 197.9 for Claude in batch mode, 182.7 for Gemini in batch mode, and 97.4 and 56.5 for Gemini and Claude queried independently. Batch-prompted Claude nearly matches Alien's effective atom count (191.7 vs. 198.0) but repeats more atom pairs (244 vs. 106) and has more near-duplicates (81.7% vs. 51.3%). Alien's triples overlap almost not at all with any LLM portfolio (0–0.20%).\n\n![Portfolio diversity and diversity–quality composite](figure:art_a490f684006d0022b0636c3dfcf2ce15)\n\n* **Competitive per-idea quality.** In blind ratings by ten raters with graduate degrees in ML or CS, Alien and Claude tie on overall quality (4.03 of 5), ahead of Random (3.75) and Gemini (3.68); Alien scores highest on feasibility and novelty, Claude on coherence and promise. In a blind tournament judged by GPT-5.5 for coherent originality, Alien wins 55.6% of matches (Gemini 54.4%, Claude 48.9%, Random 41.1%), rising to 72.2% against Claude's 27.8% among each method's top half.\n* **Ideas hold up after experiments.** All 40 rated ideas were run through a fixed autoresearch pipeline with bounded A100 experiments. Judging the resulting reports, Alien has the best average rank percentile (0.633, vs. 0.574 Claude, 0.495 Gemini, 0.295 Random) and contributes 3 of the top 5. The LLM judge agreed with individual human experts on 68% of report comparisons, more often than experts agreed with each other (58%).\n* **No proprietary model needed for sampling.** In a decoder ablation on 50 fixed Alien combinations, the open-weight Kimi K3 wrote the best reconstructions of eight decoders, beating Claude Opus 4.7 in 46 of 50 head-to-head comparisons. With two small scorers trained from scratch, only the atomization step still uses a proprietary model.\n* **Best joint score.** Combining diversity and quality with equal weight, Alien ranks first under all three quality measures and Pareto-dominates every LLM baseline.\n\n## Limitations and Future Work\n\n* **Recombination only.** The sampler can combine only atoms already present in the literature; new primitives would need online vocabulary expansion.\n* **A lower bound on availability.** Availability is inferred from publications, which omit private reading, tacit knowledge and failed attempts, and it is relative to the community the corpus covers.\n* **Evaluation scale.** The human study is small, so most quality evidence rests on LLM judges calibrated against experts, and autoresearch reports are imperfect proxies for real research programs.\n* **Feasibility is checked late.** Infeasible proposals are caught only during autoresearch; an explicit tractability critique between decoding and ranking would filter them earlier.\n* **Longer horizons.** The one-year temporal validation is an early proxy; the real test is whether directions judged coherent but unavailable become productive over years.\n* **Dual-use risk.** Availability cannot tell an overlooked combination from one a community avoids for ethical or safety reasons, so the authors restrict the method to literatures where recombining published ideas is low-risk and recommend screening outputs before release.\n",
+  "conference": "arXiv",
+  "year": 2026,
+  "published_date": "2026-03-01",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Alejandro H. Artiles",
+      "id": "aut_fea31ceaa1a246ff9303f000ee1b75fa",
+      "url": "https://lacuna.tiptreesystems.com/author/alejandro-hernandez"
+    },
+    {
+      "name": "Martin Weiss",
+      "id": "aut_4255ae4f30c74278b25d471ca12cab8f",
+      "url": "https://lacuna.tiptreesystems.com/author/martin-weiss"
+    },
+    {
+      "name": "Levin Brinkmann",
+      "id": "aut_39e9053108274d3b87936671d3851fa7",
+      "url": "https://lacuna.tiptreesystems.com/author/levin-brinkmann"
+    },
+    {
+      "name": "Iyad Rahwan",
+      "id": "aut_ea95cbf486434953adaa53d4b6159787",
+      "url": "https://lacuna.tiptreesystems.com/author/iyad-rahwan"
+    },
+    {
+      "name": "Bernhard Schölkopf",
+      "id": "aut_4a3d6844097d442c89bc8de808e9e3d6",
+      "url": "https://lacuna.tiptreesystems.com/author/bernhard-scholkopf"
+    },
+    {
+      "name": "Christopher Pal",
+      "id": "aut_5a5a97e627ff4561b500af5e7b07e5cb",
+      "url": "https://lacuna.tiptreesystems.com/author/christopher-pal"
+    },
+    {
+      "name": "Hugo Larochelle",
+      "id": "aut_9a43ce0c12d4446283619cfb922f1e17",
+      "url": "https://lacuna.tiptreesystems.com/author/hugo-larochelle"
+    },
+    {
+      "name": "Anirudh Goyal",
+      "id": "aut_25e1ba3fcb9c4a38a84f676afe5261d7",
+      "url": "https://lacuna.tiptreesystems.com/author/anirudh-goyal"
+    },
+    {
+      "name": "Nasim Rahaman",
+      "id": "aut_2d488243832a42729590cd85e4e65ff2",
+      "url": "https://lacuna.tiptreesystems.com/author/nasim-rahaman"
+    }
+  ],
+  "identifiers": {
+    "arxiv_id": "2603.01092",
+    "pdf_url": "https://arxiv.org/pdf/2603.01092v2",
+    "source": "arxiv"
+  },
+  "figures": [
+    {
+      "artifact_id": "art_2fa132c53cbd4fc29307cf95cac14cdd",
+      "title": "Figure 1 · The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+      "kind": "figure",
+      "page": 2,
+      "caption": "Figure 1: Overview of the Alien Science Sampling pipeline. Papers are distilled into conceptual\nunits, which are clustered into a shared vocabulary of idea atoms. A coherence model learns which\natom combinations form viable research directions, while an availability model estimates which\ncombinations existing author communities are positioned to produce. Alien directions are sampled\nby maximizing coherence while minimizing availability.",
+      "accessibility_alt": "Overview of the Alien Science Sampling pipeline",
+      "caption_origin": "source_pdf",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_2fa132c53cbd4fc29307cf95cac14cdd"
+    },
+    {
+      "artifact_id": "art_21f8d7db701644018f030921184dd860",
+      "title": "Figure 2 · The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+      "kind": "figure",
+      "page": 5,
+      "caption": "Figure 2: Two-encoder contrastive training for cognitive availability. A held-out query subset Q_i is encoded by ϕ; the complement R_i \\ Q_i and other authors’ complements are encoded by ψ. Disjoint views of the same author are pulled together, while views from different authors are pushed apart.",
+      "accessibility_alt": "Two-encoder contrastive training for cognitive availability",
+      "caption_origin": "source_pdf",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_21f8d7db701644018f030921184dd860"
+    },
+    {
+      "artifact_id": "art_827e484bd6997cec4b26dad75bca5db4",
+      "title": "Figure 3 · The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+      "kind": "figure",
+      "page": 7,
+      "caption": "Figure 3: Frozen temporal validation at K = 10,000 (0.875% of 1,143,135 candidates). Left:\nRecovery relative to uniform random ranking for all 2,424 targets and the 1,411 strictly novel targets\n(log scale; dashed line: chance). A triple is strictly novel if its atoms never co-occurred in any\npre-2025 corpus paper. Right: Strictly novel targets as a percentage of all recovered targets; labels\ngive novel/total hits. At β = 0.9, no targets are recovered, so zero enrichment and undefined novelty\nshare are omitted.",
+      "accessibility_alt": "Frozen temporal validation",
+      "caption_origin": "source_pdf",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_827e484bd6997cec4b26dad75bca5db4"
+    }
+  ],
+  "figures_truncated": true,
+  "figures_total": 6,
+  "presentation_artifact_id": "art_49c55e74a96879e152bca9992bb89c89",
+  "version_count": 2,
+  "versions": [
+    {
+      "membership_id": "pam_7ea956e4fdd54407944efca7efd97d17",
+      "artifact_id": "art_49c55e74a96879e152bca9992bb89c89",
+      "title": "The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+      "descriptor": "paper",
+      "source_url": "https://arxiv.org/abs/2603.01092v2",
+      "source_label": "arXiv",
+      "published_at": null,
+      "year": 2026,
+      "venue": "arXiv",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_49c55e74a96879e152bca9992bb89c89",
+        "art_0cc5cc59d799ee1eb57f7c3c761d9e42"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/the-alien-space-of-science"
+    },
+    {
+      "membership_id": "pam_25850db3d2efa6d5be00bc42f59757dd",
+      "artifact_id": "art_402d315b019c256e6e88193447eb7057",
+      "title": "Alien Science: Sampling Coherent but Cognitively Unavailable Research Directions from Idea Atoms",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=XZWkDET1ia",
+      "source_label": "OpenReview",
+      "published_at": null,
+      "year": 2026,
+      "venue": "P-AGI @ ICLR",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": false,
+      "representation_artifact_ids": [
+        "art_402d315b019c256e6e88193447eb7057",
+        "art_1efd898e47c04fcea65abf3b19d37ae7"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/the-alien-space-of-science/version/art_402d315b019c256e6e88193447eb7057"
+    }
+  ],
+  "artifact_id": "art_49c55e74a96879e152bca9992bb89c89"
+}

@@ -1,0 +1,113 @@
+{
+  "query": "out-of-distribution generalization robustness invariance",
+  "type_filter": "hypothesis",
+  "total_results": 2589,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "073f8f8ed38469b1",
+      "score": 83.07214,
+      "title": "Where the Free Lunch in Robust Out-of-Distribution Detection Ends",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/where-the-free-lunch-in-robust-out-of-distribution-detection-ends-073f8f8ed38469b1"
+    },
+    {
+      "type": "hypothesis",
+      "id": "e95a77a716bfb3cb",
+      "score": 78.8755,
+      "title": "Does Speaker Invariance Arrive Late? Delayed Generalization Across Vocal Tract Lengths",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/does-speaker-invariance-arrive-late-delayed-generalization-across-vocal-tract-e95a77a716bfb3cb"
+    },
+    {
+      "type": "hypothesis",
+      "id": "d204c011e3f3806d",
+      "score": 69.83642,
+      "title": "Reading the Cell-Cycle Phase Distribution Out of Bulk RNA-seq",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/reading-the-cell-cycle-phase-distribution-out-of-bulk-rna-seq-d204c011e3f3806d"
+    },
+    {
+      "type": "hypothesis",
+      "id": "f948c25902e61522",
+      "score": 69.065765,
+      "title": "Style-Anchored Robustness Tokens for Single-Source Domain Generalization",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/style-anchored-robustness-tokens-for-single-source-domain-generalization-f948c25902e61522"
+    },
+    {
+      "type": "hypothesis",
+      "id": "03647b9f9380edc2",
+      "score": 66.88337,
+      "title": "Keeping the Tokens That Survive Augmentation: Invariance-Scored Token Pruning for Vision Transformers Under Distribution Shift",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/keeping-the-tokens-that-survive-augmentation-invariance-scored-token-pruning-for-03647b9f9380edc2"
+    },
+    {
+      "type": "hypothesis",
+      "id": "06be24d51add7470",
+      "score": 65.73158,
+      "title": "Dressing Anatomy Inside-Out: Layered Offset Segmentation for Robustness to Scanner Shift",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/dressing-anatomy-inside-out-layered-offset-segmentation-for-robustness-to-06be24d51add7470"
+    },
+    {
+      "type": "hypothesis",
+      "id": "ac59119d16f4c105",
+      "score": 65.65489,
+      "title": "Contamination as a Broken Invariance",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/contamination-as-a-broken-invariance-ac59119d16f4c105"
+    },
+    {
+      "type": "hypothesis",
+      "id": "8cdb30f510383a33",
+      "score": 65.18265,
+      "title": "Exact Accuracy–Invariance Paths for Systematics-Robust Classifiers",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/exact-accuracyinvariance-paths-for-systematics-robust-classifiers-8cdb30f510383a33"
+    },
+    {
+      "type": "hypothesis",
+      "id": "98949b71952e52cc",
+      "score": 63.15927,
+      "title": "When the Holdout Is a Hospital: Measuring Adaptive Overfitting in Medical Out-of-Distribution Benchmarks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/when-the-holdout-is-a-hospital-measuring-adaptive-overfitting-in-medical-out-of-98949b71952e52cc"
+    },
+    {
+      "type": "hypothesis",
+      "id": "e8c1112ec655d564",
+      "score": 62.44023,
+      "title": "Encoder-Invariance Prefixes for Robust Translation on a Frozen Model",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/encoder-invariance-prefixes-for-robust-translation-on-a-frozen-model-e8c1112ec655d564"
+    },
+    {
+      "type": "hypothesis",
+      "id": "8fe22964d189bef2",
+      "score": 60.79743,
+      "title": "Forests of Bit Lookups: Branch-Free Out-of-Distribution Detection on Fine-Tuned Binary Codes",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/forests-of-bit-lookups-branch-free-out-of-distribution-detection-on-fine-tuned-8fe22964d189bef2"
+    },
+    {
+      "type": "hypothesis",
+      "id": "63b2b66d0790fcbb",
+      "score": 60.568634,
+      "title": "Zero-Day Tests Inside the Generator: Layerwise Trust Gating for Out-of-Distribution Molecular Design",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/zero-day-tests-inside-the-generator-layerwise-trust-gating-for-out-of-63b2b66d0790fcbb"
+    },
+    {
+      "type": "hypothesis",
+      "id": "78aff5372be76c9c",
+      "score": 60.3618,
+      "title": "Learning the Missing Atoms: Test-Time ℓ⁴ Dictionary Recovery for Out-of-Distribution Inverse Problems",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/learning-the-missing-atoms-test-time-l4-dictionary-recovery-for-out-of-78aff5372be76c9c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "79edd3c1aeaeeded",
+      "score": 60.034203,
+      "title": "Soft Adversarial Invariance for Suspected Shortcuts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/soft-adversarial-invariance-for-suspected-shortcuts-79edd3c1aeaeeded"
+    },
+    {
+      "type": "hypothesis",
+      "id": "ec6b97befcfea24a",
+      "score": 57.270023,
+      "title": "Confound-Conditioned Accent Invariance for Speech Recognition",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/confound-conditioned-accent-invariance-for-speech-recognition-ec6b97befcfea24a"
+    }
+  ],
+  "partial_match": true
+}

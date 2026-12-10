@@ -1,0 +1,81 @@
+{
+  "type": "paper",
+  "id": "art_8b0220af429d93b06d77b6925f2b8aa1",
+  "context_key": "paper:art_8b0220af429d93b06d77b6925f2b8aa1",
+  "title": "Rethinking Convergence in MoE Training: The Role of Routing Sparsity",
+  "url": "https://lacuna.tiptreesystems.com/work/rethinking-convergence-in-moe-training-the-role",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/rethinking-convergence-in-moe-training-the-role/md",
+  "summary_markdown": "# Rethinking Convergence in MoE Training: The Goldilocks Zone of Routing Sparsity\n\n## Introduction\nMixture-of-Experts (MoE) architectures have become foundational to modern large-scale AI models, such as Mixtral and GPT-4. By utilizing sparse routing—where a gating mechanism selects only the top-$K$ experts per token—MoE models can scale to trillions of parameters while maintaining manageable compute costs per token. \n\nHowever, the choice of $K$ has historically lacked theoretical grounding. Researchers typically default to $K=1$ or $K=2$ based on empirical intuition or hardware constraints. Furthermore, sparse routing introduces discontinuities into the loss function—switching an expert changes the gradient path abruptly—which complicates standard optimization proofs. This paper provides the first rigorous theoretical analysis of how the number of active experts ($K$) impacts MoE convergence, proving the existence of a mathematically optimal \"sweet spot\" for $K$ under a fixed computational budget.\n\n## Theoretical Framework\nThe authors apply stochastic optimization theory to MoE training, overcoming the discontinuous nature of sparse routing through a structured mathematical approach.\n\n*   **Routing-Induced Discrepancy:** To handle the discontinuous loss function, the authors introduce a novel mathematical term. This accounts for the \"jump\" in loss when the gate selects different experts for the same token across consecutive training iterations.\n*   **Convergence Bounds:** By categorizing parameters into expert and non-expert groups, the study derives two primary upper bounds for the average gradient norm:\n    1.  **Sufficient Budget Bound:** $\\mathcal{O}(\\frac{1+M/K}{\\sqrt{T}})$, where $M$ is the total number of experts and $T$ is the number of iterations. This proves that increasing $K$ (reducing sparsity) directly accelerates training.\n    2.  **Fixed Budget Bound:** By fixing the total computational budget $R$ (in FLOPs), the bound refines to $\\mathcal{O}\\left(\\sqrt{\\frac{K}{R}} + \\frac{M}{\\sqrt{K R}}\\right)$.\n*   **Convexity and the Optimal $K$:** Crucially, the authors prove that the fixed-budget bound is **convex** with respect to $K$. This theoretically guarantees the existence of an optimal $K^*$ between 1 and $M$, transforming the search for $K$ from empirical trial-and-error into a structured optimization problem.\n\n## Key Insights and Experimental Validation\nThe theoretical claims are validated across diverse datasets (CIFAR, WikiText-103, Alpaca, Dolly, GSM8K) and model scales ranging from 3 million to 3 billion parameters.\n\n*   **The Overlap Effect and Diminishing Returns:** Activating more experts increases the probability of expert overlap between iterations, stabilizing training and reducing routing-induced discrepancy. However, while moving from $K=1$ to $K=2$ yields massive convergence speedups (e.g., a **3.125x reduction** in iterations to reach a target loss on WikiText-103), further increases in $K$ offer diminishing returns that fail to justify the linear increase in computational cost.\n*   **The $K=2$ Sweet Spot:** Fixed-budget experiments consistently reveal a U-shaped loss curve. Performance degrades if $K$ is too small (slow convergence) or too large (exhausting the FLOP budget on too few iterations). For massive models, the gradient variance term dominates the initial bias term, mathematically pushing the optimal $K^*$ toward smaller values like 1 or 2. This provides a rigorous theoretical justification for current industry standards.\n*   **Broad Generalization:** The theoretical bounds hold true regardless of whether the architecture is a simple CNN trained on images or a 3-billion-parameter Transformer fine-tuned on complex reasoning tasks.\n\n## Limitations and Future Directions\nWhile this paper establishes a strong theoretical foundation for MoE routing, the authors note several areas for future exploration:\n\n*   **Fixed Expert Count:** The current analysis assumes the total number of experts ($M$) is a fixed constant. Future work should explore the scaling dynamics when *both* $M$ and $K$ are varied simultaneously.\n*   **Routing Architectures:** The study focuses exclusively on standard top-$K$ routing. It does not yet cover alternative schemes like \"Expert Choice\" routing or \"Soft MoE,\" which may exhibit entirely different convergence properties.\n*   **Hardware Realities:** The theoretical bounds are based on FLOPs. In practice, real-world training efficiency is also heavily bottlenecked by memory bandwidth and communication overhead (e.g., all-to-all kernels), which are not explicitly modeled in this framework.",
+  "conference": "icml",
+  "year": 2026,
+  "published_date": "2026-06-24",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Weihao Zhu",
+      "id": "aut_ce87987ecdfd433f874648c4daca959d",
+      "url": "https://lacuna.tiptreesystems.com/author/weihao-zhu"
+    },
+    {
+      "name": "Long Shi",
+      "id": "aut_3dcf9914592049f9b7f2440b36b13e73",
+      "url": "https://lacuna.tiptreesystems.com/author/long-shi"
+    },
+    {
+      "name": "Kang Wei",
+      "id": "aut_a101b9cc40d144eb96054fec720610c2",
+      "url": "https://lacuna.tiptreesystems.com/author/kang-wei"
+    },
+    {
+      "name": "Zhe Wang",
+      "id": "aut_a6417f1e9ccb4cf39549dc8728a0047c",
+      "url": "https://lacuna.tiptreesystems.com/author/zhe-wang-2v22"
+    },
+    {
+      "name": "Yipeng Zhou",
+      "id": "aut_0c5cb18d133d4c939737515024be3625",
+      "url": "https://lacuna.tiptreesystems.com/author/yipeng-zhou"
+    },
+    {
+      "name": "Haixia Zhang",
+      "id": "aut_4e589f56a9cf4e238b4854d0a45ad3fd",
+      "url": "https://lacuna.tiptreesystems.com/author/haixia-zhang"
+    }
+  ],
+  "identifiers": {
+    "openreview_url": "https://openreview.net/forum?id=dNLXIVeCqn",
+    "pdf_url": "https://openreview.net/pdf/104a6802f1a6db284a2a08bdb00f8afa82fafa89.pdf",
+    "accepted": true,
+    "source": "openreview"
+  },
+  "figures": [],
+  "presentation_artifact_id": "art_8b0220af429d93b06d77b6925f2b8aa1",
+  "version_count": 1,
+  "versions": [
+    {
+      "membership_id": "pam_18f80a9351f714a09166af36c538f6fb",
+      "artifact_id": "art_8b0220af429d93b06d77b6925f2b8aa1",
+      "title": "Rethinking Convergence in MoE Training: The Role of Routing Sparsity",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=dNLXIVeCqn",
+      "source_label": "OpenReview",
+      "published_at": null,
+      "year": 2026,
+      "venue": "icml",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_8b0220af429d93b06d77b6925f2b8aa1",
+        "art_2994d3f81b3f44078f81c8524322b4b0"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/rethinking-convergence-in-moe-training-the-role"
+    }
+  ],
+  "artifact_id": "art_8b0220af429d93b06d77b6925f2b8aa1"
+}

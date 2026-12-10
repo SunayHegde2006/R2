@@ -1,0 +1,14 @@
+{
+  "query": "neuro-symbolic verification neural networks",
+  "type_filter": "hypothesis",
+  "total_results": 1,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "b5c69f794897dfd7",
+      "score": 42.987907,
+      "title": "Certified Autoscaling Under Elastic Lag with Monotone Neural Barriers",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/certified-autoscaling-under-elastic-lag-with-monotone-neural-barriers-b5c69f794897dfd7"
+    }
+  ]
+}

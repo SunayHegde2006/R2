@@ -1,0 +1,34 @@
+{
+  "query": "fashion-mnist Zalando clothing dataset",
+  "type_filter": "resource",
+  "total_results": 1,
+  "results": [
+    {
+      "type": "resource",
+      "id": "art_2d06ddd87feb4269a3ec8e467c79e83c",
+      "score": 108.174904,
+      "title": "franrruiz/uivi",
+      "artifact_type": "software",
+      "resource_kind": "codebase",
+      "provider": "github",
+      "provider_key": "MDEwOlJlcG9zaXRvcnkxNjY0NDQyNDU=",
+      "description": "Code for Unbiased Implicit Variational Inference (UIVI)",
+      "canonical_url": "https://github.com/franrruiz/uivi",
+      "is_fork": false,
+      "is_archived": false,
+      "license": "MIT",
+      "access": "public",
+      "programming_language": "MATLAB",
+      "stars": 15,
+      "forks": 4,
+      "downloads": 0,
+      "likes": 0,
+      "linked_author_count": 1,
+      "linked_paper_count": 2,
+      "linked_direction_count": 5,
+      "kind": "codebase",
+      "context_url": "https://lacuna.tiptreesystems.com/resource/franrruiz-uivi/art_2d06ddd87feb4269a3ec8e467c79e83c",
+      "url": "https://github.com/franrruiz/uivi"
+    }
+  ]
+}

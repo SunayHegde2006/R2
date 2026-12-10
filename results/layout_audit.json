@@ -1,0 +1,35 @@
+{
+ "overlapping_labels": 0,
+ "clipped_axes": 0,
+ "figures": {
+  "fig1_architecture": {
+   "texts": 18,
+   "overlaps": 0,
+   "clipped": 0,
+   "pdf_bytes": 40025,
+   "png_bytes": 182406
+  },
+  "fig2_training_dynamics": {
+   "texts": 32,
+   "overlaps": 0,
+   "clipped": 0,
+   "pdf_bytes": 206806,
+   "png_bytes": 460873
+  },
+  "fig3_ablation_tradeoffs": {
+   "texts": 35,
+   "overlaps": 0,
+   "clipped": 0,
+   "pdf_bytes": 30620,
+   "png_bytes": 145951
+  },
+  "fig4_error_and_distribution": {
+   "texts": 32,
+   "overlaps": 0,
+   "clipped": 0,
+   "pdf_bytes": 25034,
+   "png_bytes": 88446
+  }
+ },
+ "method": "matplotlib window extents at fig.dpi=100; overlap = extents intersecting >2px in both dims; clipped = text/axes extent outside figure canvas (0.5px tolerance)"
+}

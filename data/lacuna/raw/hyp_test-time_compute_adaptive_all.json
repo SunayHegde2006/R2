@@ -1,0 +1,28 @@
+{
+  "query": "test-time compute adaptive allocation",
+  "type_filter": "hypothesis",
+  "total_results": 3,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "9aac97821119145b",
+      "score": 135.79626,
+      "title": "Chance-Corrected Agreement for Adaptive Test-Time Compute",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/chance-corrected-agreement-for-adaptive-test-time-compute-9aac97821119145b"
+    },
+    {
+      "type": "hypothesis",
+      "id": "38cb7ff5361342c3",
+      "score": 103.042625,
+      "title": "Knowing When to Stop Purifying: Input-Adaptive Test-Time Compute for Joint Generative-Classifier Defenses",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/knowing-when-to-stop-purifying-input-adaptive-test-time-compute-for-joint-38cb7ff5361342c3"
+    },
+    {
+      "type": "hypothesis",
+      "id": "3799a8f50fe877df",
+      "score": 42.072205,
+      "title": "Architectures Chosen for Search, Not for Single-Pass Loss",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/architectures-chosen-for-search-not-for-single-pass-loss-3799a8f50fe877df"
+    }
+  ]
+}

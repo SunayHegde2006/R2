@@ -1,0 +1,296 @@
+{
+ "generated_at": "2026-12-10T12:39:09.204102+00:00",
+ "mission": "Cross-domain proposal discovery via Lacuna MCP; selected proposal bridges sparse MoE routing and discrete-time feedback control / Lyapunov certification.",
+ "selected_hypothesis": {
+  "id": "1b55ae8b368df195",
+  "title": "Certified Bias Controllers for Mixture-of-Experts Load Balancing",
+  "url": "https://lacuna.tiptreesystems.com/hypothesis/1b55ae8b368df195",
+  "bridges": [
+   "sparse mixture-of-experts routing",
+   "discrete-time feedback control / Lyapunov (ISS) certification"
+  ],
+  "core_structure": "bias update b_{t+1} = b_t - eta*u(l_hat_t - c); loads l(b) = grad F(b), F(b) = E[sum of k largest of s(x)+b] convex; aux-loss-free rule u=sign is a relay controller expected to limit-cycle at amplitude ~eta; goal: ISS certificate V(e_{t+1})-V(e_t) <= -alpha(||e_t||)+sigma(||w_t||) giving certified ultimate bound on load imbalance under router drift, staleness, batch noise; unequal capacity targets c uncovered by prior work."
+ },
+ "hypotheses_inspected": [
+  {
+   "id": "1b55ae8b368df195",
+   "title": "Certified Bias Controllers for Mixture-of-Experts Load Balancing",
+   "search_score": 178,
+   "full_view_obtained": true,
+   "raw_file": "hypfull_1b55ae8b368df195.json",
+   "url": "https://lacuna.tiptreesystems.com/hypothesis/1b55ae8b368df195",
+   "selected": true
+  },
+  {
+   "id": "2c96f8394fdce400",
+   "title": "Duration-Insensitive Plasticity for Continual Learning",
+   "search_score": 123,
+   "full_view_obtained": true,
+   "raw_file": "hypfull_2c96f8394fdce400.json",
+   "url": "https://lacuna.tiptreesystems.com/hypothesis/2c96f8394fdce400",
+   "selected": false
+  },
+  {
+   "id": "648e10473199e762",
+   "title": "Segment-Routed Experts for Vision State Space Models",
+   "search_score": 135,
+   "full_view_obtained": true,
+   "raw_file": "hypfull_648e10473199e762.json",
+   "url": "https://lacuna.tiptreesystems.com/hypothesis/648e10473199e762",
+   "selected": false
+  },
+  {
+   "id": "9aac97821119145b",
+   "title": "Chance-Corrected Agreement for Adaptive Test-Time Compute",
+   "search_score": 135,
+   "full_view_obtained": true,
+   "raw_file": "hypfull_9aac97821119145b.json",
+   "url": "https://lacuna.tiptreesystems.com/hypothesis/9aac97821119145b",
+   "selected": false
+  },
+  {
+   "id": "d74c0ae56594e2c5",
+   "title": "Load Balancing as a Noise Channel in Self-Training Mixture-of-Experts",
+   "search_score": 163,
+   "full_view_obtained": true,
+   "raw_file": "hypfull_d74c0ae56594e2c5.json",
+   "url": "https://lacuna.tiptreesystems.com/hypothesis/d74c0ae56594e2c5",
+   "selected": false
+  },
+  {
+   "id": "fa26824f7e7f7dd2",
+   "title": "Event-Clocked Diagonal State-Space Models",
+   "search_score": 96,
+   "full_view_obtained": true,
+   "raw_file": "hypfull_fa26824f7e7f7dd2.json",
+   "url": "https://lacuna.tiptreesystems.com/hypothesis/fa26824f7e7f7dd2",
+   "selected": false
+  }
+ ],
+ "papers_verified": [
+  {
+   "lacuna_id": "art_66a7c9b5470298c636820b90b50985e4",
+   "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+   "arxiv_id": null,
+   "doi": null,
+   "year": 2025,
+   "authors": [
+    "Lean Wang",
+    "Huazuo Gao",
+    "Chenggang Zhao",
+    "Xu Sun",
+    "Damai Dai"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture/version/art_66a7c9b5470298c636820b90b50985e4",
+   "role": "primary baseline: aux-loss-free sign-controller bias balancing",
+   "verified": true
+  },
+  {
+   "lacuna_id": "art_9d42315864c224ca1628291bfd789533",
+   "title": "$\\phi$-Balancing for Mixture-of-Experts Training",
+   "arxiv_id": null,
+   "doi": null,
+   "year": 2026,
+   "authors": [
+    "Lizhang Chen",
+    "Jonathan Li",
+    "Qi Wang",
+    "Runlong Liao",
+    "Shuozhe Li",
+    "Chen Liang",
+    "Ni Lao",
+    "qiang liu"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training",
+   "role": "main novelty threat: convex duality + mirror descent on moving-average loads",
+   "verified": true
+  },
+  {
+   "lacuna_id": "art_d08a95b489137077d984091af9f37010",
+   "title": "Dissipativity Theory for Nesterov's Accelerated Method",
+   "arxiv_id": null,
+   "doi": null,
+   "year": 2017,
+   "authors": [
+    "Bin Hu",
+    "Laurent Lessard"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/dissipativity-theory-for-nesterovs-accelerated-method",
+   "role": "method source: dissipativity/LMI certification of optimization algorithms",
+   "verified": true
+  },
+  {
+   "lacuna_id": "art_3cdeb59b7ee82c3023a6230ec72b38f8",
+   "title": "Formal Synthesis of Lyapunov Neural Networks",
+   "arxiv_id": null,
+   "doi": "10.1109/lcsys.2020.3005328",
+   "year": 2021,
+   "authors": [
+    "Alessandro Abate",
+    "Daniele Ahmed",
+    "Mirco Giacobbe",
+    "Andrea Peruffo"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/formal-synthesis-of-lyapunov-neural-networks",
+   "role": "method source: automated formal synthesis of Lyapunov neural networks (CEGIS)",
+   "verified": true
+  },
+  {
+   "lacuna_id": "art_8b0220af429d93b06d77b6925f2b8aa1",
+   "title": "Rethinking Convergence in MoE Training: The Role of Routing Sparsity",
+   "arxiv_id": null,
+   "doi": null,
+   "year": 2026,
+   "authors": [
+    "Weihao Zhu",
+    "Long Shi",
+    "Kang Wei",
+    "Zhe Wang",
+    "Yipeng Zhou",
+    "Haixia Zhang"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/rethinking-convergence-in-moe-training-the-role",
+   "role": "context: routing sparsity and MoE convergence (router as noise source)",
+   "verified": true
+  },
+  {
+   "lacuna_id": "art_b2b3615bfdbbd289a44d14aea502e42e",
+   "title": "Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+   "arxiv_id": "2512.06784",
+   "doi": null,
+   "year": 2025,
+   "authors": [
+    "Long Shi",
+    "Bingyan Ou",
+    "Kang Wei",
+    "Weihao Zhu",
+    "Zhe Wang",
+    "Zhiyong Chen"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/stable-moe-lyapunov-based-token-routing-for-distributed",
+   "role": "related: Lyapunov-based token routing (drift-plus-penalty, edge scheduling)",
+   "verified": true
+  },
+  {
+   "lacuna_id": "arXiv_2606.26246",
+   "title": "Lacuna: A Research Map for Machine Learning Problem Formulation",
+   "arxiv_id": null,
+   "doi": null,
+   "year": 2026,
+   "authors": [
+    "Martin Weiss",
+    "Alejandro Hernandez",
+    "Yacine Mkhinini",
+    "Miles Q. Li",
+    "Christopher Pal",
+    "Hugo Larochelle",
+    "Nasim Rahaman"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning",
+   "role": "mandated citation: Lacuna research map",
+   "verified": true
+  },
+  {
+   "lacuna_id": "arXiv_2603.01092",
+   "title": "The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+   "arxiv_id": "2603.01092",
+   "doi": null,
+   "year": 2026,
+   "authors": [
+    "Alejandro H. Artiles",
+    "Martin Weiss",
+    "Levin Brinkmann",
+    "Iyad Rahwan",
+    "Bernhard Schölkopf",
+    "Christopher Pal",
+    "Hugo Larochelle",
+    "Anirudh Goyal",
+    "Nasim Rahaman"
+   ],
+   "url": "https://lacuna.tiptreesystems.com/work/the-alien-space-of-science",
+   "role": "mandated citation: The Alien Space of Science",
+   "verified": true
+  }
+ ],
+ "resources_verified": [
+  {
+   "lacuna_id": "art_b0c3baed2d1943a7885e8a17d4b0b222",
+   "title": "ylecun/mnist",
+   "url": "https://huggingface.co/datasets/ylecun/mnist",
+   "provider": "huggingface",
+   "kind": "dataset",
+   "verified": true
+  },
+  {
+   "lacuna_id": "art_615885fd968846d6a34ea1f8d51b0946",
+   "title": "google-research/vmoe",
+   "url": "https://github.com/google-research/vmoe",
+   "provider": "github",
+   "kind": "codebase",
+   "verified": true
+  }
+ ],
+ "directions_verified": [
+  {
+   "cluster_id": 12391,
+   "title": "Load Balancing for Sparse Mixture of Experts",
+   "file": "direction_12391.json"
+  },
+  {
+   "cluster_id": 12390,
+   "title": "Mitigating Expert Collapse in Sparse Mixture of Experts",
+   "file": "direction_12390.json"
+  }
+ ],
+ "hypothesis_searches": [
+  {
+   "query": "calibration uncertainty estimation deep networks",
+   "search_type": "hypothesis",
+   "total_results": 2437,
+   "file": "hyp_calibration_uncertainty_estima.json"
+  },
+  {
+   "query": "continual learning catastrophic forgetting stability plasticity",
+   "search_type": "hypothesis",
+   "total_results": 19,
+   "file": "hyp_continual_learning_catastrophi.json"
+  },
+  {
+   "query": "neuro-symbolic verification neural networks",
+   "search_type": "hypothesis",
+   "total_results": 1,
+   "file": "hyp_neuro-symbolic_verification_ne.json"
+  },
+  {
+   "query": "out-of-distribution generalization robustness invariance",
+   "search_type": "hypothesis",
+   "total_results": 2589,
+   "file": "hyp_out-of-distribution_generaliza.json"
+  },
+  {
+   "query": "sparse routing mixture of experts load balancing stability",
+   "search_type": "hypothesis",
+   "total_results": 43,
+   "file": "hyp_sparse_routing_mixture_of_expe.json"
+  },
+  {
+   "query": "state space models selective sequences",
+   "search_type": "hypothesis",
+   "total_results": 4051,
+   "file": "hyp_state_space_models_selective_s.json"
+  },
+  {
+   "query": "test-time compute adaptive allocation",
+   "search_type": "hypothesis",
+   "total_results": 3,
+   "file": "hyp_test-time_compute_adaptive_all.json"
+  },
+  {
+   "query": "training dynamics convergence speedup optimization",
+   "search_type": "hypothesis",
+   "total_results": 4593,
+   "file": "hyp_training_dynamics_convergence_.json"
+  }
+ ],
+ "dataset_note": "Primary experiment dataset: FashionMNIST via torchvision (mission-permitted source); Lacuna-verified MNIST resource recorded above. No Lacuna-linked FashionMNIST record found in resource search."
+}

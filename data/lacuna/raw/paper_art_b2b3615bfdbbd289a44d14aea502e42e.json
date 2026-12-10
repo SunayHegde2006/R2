@@ -1,0 +1,116 @@
+{
+  "type": "paper",
+  "id": "art_b2b3615bfdbbd289a44d14aea502e42e",
+  "context_key": "paper:art_b2b3615bfdbbd289a44d14aea502e42e",
+  "title": "Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+  "url": "https://lacuna.tiptreesystems.com/work/stable-moe-lyapunov-based-token-routing-for-distributed",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/stable-moe-lyapunov-based-token-routing-for-distributed/md",
+  "summary_markdown": "# Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks\n\n## Abstract\nMixture-of-Experts (MoE) models offer high efficiency for edge intelligence through sparse activation. However, deploying MoE training across decentralized edge networks is challenging due to device heterogeneity and stochastic data arrivals, which often lead to workload backlogs and energy depletion. We present **Stable-MoE**, a novel routing framework that leverages Lyapunov optimization to balance processing throughput with physical resource constraints. By managing virtual token and energy queues, Stable-MoE achieves a 40% boost in system throughput and a 5% increase in model accuracy over traditional routing methods.\n\n## Introduction\nMixture-of-Experts (MoE) architectures are increasingly popular for large-scale machine learning due to their ability to scale model capacity without a proportional increase in computational cost. In an edge computing context, where devices like smartphones and IoT sensors have limited power and varying capabilities, MoE's \"sparse activation\" is theoretically ideal. \n\nHowever, standard MoE routing algorithms, such as \"Top-K,\" assume a centralized environment with uniform, high-performance hardware. In real-world edge networks, these algorithms often fail. They tend to overwhelm \"popular\" experts on slower devices, leading to massive backlogs and wasted energy, while other experts remain underutilized.\n\n## System Architecture and Methodology\nStable-MoE addresses these challenges by treating token routing as a resource-aware optimization problem. The system consists of a central router and multiple heterogeneous edge servers, each hosting specific \"experts.\"\n\n![System architecture of Stable-MoE, illustrating the interaction between the central router and heterogeneous edge servers with token and energy queues.](https://lacuna.tiptreesystems.com/figures/art_13c7e27505b344c3be6160e2ede14925)\n*[Source, p. 2](https://lacuna.tiptreesystems.com/pdf/art_11087ec45a584aa2a389ba6e99171de5#page=2)*\n\n### Lyapunov Optimization\nThe core of Stable-MoE is the application of **Lyapunov Optimization** theory. The framework models the system using two types of virtual queues:\n1.  **Token Queue:** Tracks the backlog of data tokens waiting to be processed by each expert.\n2.  **Energy Queue:** Monitors the power consumption against the device's energy budget.\n\nInstead of requiring perfect knowledge of future data arrivals, Stable-MoE uses the **drift-plus-penalty** function to make optimal real-time decisions. This approach ensures long-term stability by minimizing the growth of backlogs while maximizing training throughput.\n\n### Joint Optimization\nStable-MoE does not just route tokens; it also dynamically adjusts the **CPU frequency** of edge devices. This joint optimization ensures that devices clear their backlogs efficiently without exceeding their energy limits. By prioritizing \"stability\" over pure gating accuracy, the system may route a token to a \"second-best\" expert if the primary expert is currently overloaded, maintaining a steady flow of data through the network.\n\n## Experimental Evaluation\nThe framework was evaluated using the **SVHN** (Street View House Numbers) and **CIFAR-100** datasets. The experimental setup simulated a network of 10 heterogeneous edge servers with varying computational capacities and energy constraints.\n\n### Key Results\nStable-MoE was compared against several baselines, including Random, Top-K, Queue-aware, and Energy-aware routing strategies.\n\n*   **Throughput Gains:** As shown in the results, Stable-MoE achieved significantly higher cumulative throughput—over 43% improvement on SVHN and 45% on CIFAR-100 compared to the best-performing baselines. This demonstrates the framework's ability to effectively load-balance across a heterogeneous network.\n\n![Cumulative throughput comparison on SVHN and CIFAR-100 datasets, showing Stable-MoE's significant performance gains.](https://lacuna.tiptreesystems.com/figures/art_66099cd0a1a34c96be9c2482901d9165)\n*[Source, p. 5](https://lacuna.tiptreesystems.com/pdf/art_11087ec45a584aa2a389ba6e99171de5#page=5)*\n\n*   **Improved Accuracy:** Beyond speed, Stable-MoE also improved final model performance, achieving a **5% gain in test accuracy**. By preventing device dropouts and ensuring a consistent flow of training data, the Lyapunov-based approach facilitates more effective learning than theoretically \"optimal\" but unstable routing.\n*   **Queue Stability:** Analysis of the virtual queues confirmed that Stable-MoE successfully prevents indefinite backlog growth, with both token and energy queues stabilizing quickly during the training process.\n\n## Conclusion and Future Work\nStable-MoE provides a robust solution for training MoE models in resource-constrained, stochastic edge environments. By integrating physical constraints directly into the routing logic via Lyapunov optimization, it bridges the gap between high-level algorithmic design and low-level hardware realities. \n\nFuture research will explore extending this framework to more complex multi-hop network topologies and massive Transformer-based MoEs. Additionally, integrating communication overhead (latency and bandwidth) more deeply into the optimization function could further enhance performance in bandwidth-limited wireless environments.",
+  "conference": "arxiv",
+  "year": 2025,
+  "published_date": "2025-12-07",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Long Shi",
+      "id": "",
+      "url": null
+    },
+    {
+      "name": "Bingyan Ou",
+      "id": "",
+      "url": null
+    },
+    {
+      "name": "Kang Wei",
+      "id": "aut_a101b9cc40d144eb96054fec720610c2",
+      "url": "https://lacuna.tiptreesystems.com/author/kang-wei"
+    },
+    {
+      "name": "Weihao Zhu",
+      "id": "",
+      "url": null
+    },
+    {
+      "name": "Zhe Wang",
+      "id": "",
+      "url": null
+    },
+    {
+      "name": "Zhiyong Chen",
+      "id": "",
+      "url": null
+    }
+  ],
+  "identifiers": {
+    "arxiv_id": "2512.06784",
+    "openreview_url": "https://openreview.net/forum?id=10Wyqu03Em",
+    "pdf_url": "https://arxiv.org/pdf/2512.06784v3",
+    "accepted": true,
+    "source": "openreview"
+  },
+  "figures": [
+    {
+      "artifact_id": "art_13c7e27505b344c3be6160e2ede14925",
+      "title": "Figure 1 · Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "kind": "figure",
+      "page": 2,
+      "caption": "System architecture of Stable-MoE, illustrating the interaction between the central router and heterogeneous edge servers with token and energy queues.",
+      "accessibility_alt": "System architecture of Stable-MoE, illustrating the interaction between the central router and heterogeneous edge servers with token and energy queues.",
+      "caption_origin": "generated_summary",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_13c7e27505b344c3be6160e2ede14925"
+    },
+    {
+      "artifact_id": "art_096102f89f404c6aa5274e733ea97d84",
+      "title": "Figure 3 · Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "kind": "figure",
+      "page": 4,
+      "caption": "Extracted figure from page 4 of Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "accessibility_alt": "Extracted figure from page 4 of Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "caption_origin": "extracted",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_096102f89f404c6aa5274e733ea97d84"
+    },
+    {
+      "artifact_id": "art_faae967954da4cdd9c1d323af0a145ed",
+      "title": "Figure 2 · Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "kind": "figure",
+      "page": 4,
+      "caption": "Extracted figure from page 4 of Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "accessibility_alt": "Extracted figure from page 4 of Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "caption_origin": "extracted",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_faae967954da4cdd9c1d323af0a145ed"
+    }
+  ],
+  "figures_truncated": true,
+  "figures_total": 5,
+  "presentation_artifact_id": "art_b2b3615bfdbbd289a44d14aea502e42e",
+  "version_count": 1,
+  "versions": [
+    {
+      "membership_id": "pam_a947b9388a426083a63cd5a686f180e5",
+      "artifact_id": "art_b2b3615bfdbbd289a44d14aea502e42e",
+      "title": "Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=10Wyqu03Em",
+      "source_label": "arXiv, OpenReview",
+      "published_at": null,
+      "year": 2025,
+      "venue": "arxiv",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_b2b3615bfdbbd289a44d14aea502e42e",
+        "art_b353b705b3336a3475d8dab4048e9b0d",
+        "art_d952cd5c87834b129375099f9d88af42"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/stable-moe-lyapunov-based-token-routing-for-distributed"
+    }
+  ],
+  "artifact_id": "art_b2b3615bfdbbd289a44d14aea502e42e"
+}

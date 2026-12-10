@@ -1,0 +1,112 @@
+{
+  "query": "continual learning catastrophic forgetting stability plasticity",
+  "type_filter": "hypothesis",
+  "total_results": 19,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "2c96f8394fdce400",
+      "score": 123.360825,
+      "title": "Duration-Insensitive Plasticity for Continual Learning",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/duration-insensitive-plasticity-for-continual-learning-2c96f8394fdce400"
+    },
+    {
+      "type": "hypothesis",
+      "id": "2d88b0196fc7df30",
+      "score": 123.25961,
+      "title": "Adaptive Attackers on the Stability-Plasticity Frontier of Gradient-Projection Continual Learners",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/adaptive-attackers-on-the-stability-plasticity-frontier-of-gradient-projection-2d88b0196fc7df30"
+    },
+    {
+      "type": "hypothesis",
+      "id": "ad03f68792b8947b",
+      "score": 105.972786,
+      "title": "Barren Plateaus as a Plasticity Problem in Continual Quantum Learning",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/barren-plateaus-as-a-plasticity-problem-in-continual-quantum-learning-ad03f68792b8947b"
+    },
+    {
+      "type": "hypothesis",
+      "id": "c70c6a3fdfe35b6f",
+      "score": 105.48332,
+      "title": "Forgetting-Free Encrypted Continual Learning by Solving, Not Training",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/forgetting-free-encrypted-continual-learning-by-solving-not-training-c70c6a3fdfe35b6f"
+    },
+    {
+      "type": "hypothesis",
+      "id": "9e858dd8f15d7faf",
+      "score": 59.834682,
+      "title": "Where Does a Segmentation Network Forget? Preserving Attention Routing in Continual Segmentation",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/where-does-a-segmentation-network-forget-preserving-attention-routing-in-9e858dd8f15d7faf"
+    },
+    {
+      "type": "hypothesis",
+      "id": "45403c0b54c8af02",
+      "score": 57.364452,
+      "title": "Self-Checking One-Step Generators for Continual Replay",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/self-checking-one-step-generators-for-continual-replay-45403c0b54c8af02"
+    },
+    {
+      "type": "hypothesis",
+      "id": "f6d17150423735f9",
+      "score": 50.475124,
+      "title": "Context as a Deployment-Specific Prior: Test-Time Re-estimation for Situational Emotion Recognition",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/context-as-a-deployment-specific-prior-test-time-re-estimation-for-situational-f6d17150423735f9"
+    },
+    {
+      "type": "hypothesis",
+      "id": "1d6906465e8d1b72",
+      "score": 43.585503,
+      "title": "Remembering Who Connects to Whom: Mixing-Aware Memory for Continual Graph Learning",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/remembering-who-connects-to-whom-mixing-aware-memory-for-continual-graph-1d6906465e8d1b72"
+    },
+    {
+      "type": "hypothesis",
+      "id": "f2de59f851ad6fad",
+      "score": 42.6202,
+      "title": "Continual Background Learning That Does Not Forget Its Mass Decorrelation",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/continual-background-learning-that-does-not-forget-its-mass-decorrelation-f2de59f851ad6fad"
+    },
+    {
+      "type": "hypothesis",
+      "id": "0ca2b678a3f16dbf",
+      "score": 41.300373,
+      "title": "Keeping Emotion When a Speech Synthesizer Learns New Voices",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/keeping-emotion-when-a-speech-synthesizer-learns-new-voices-0ca2b678a3f16dbf"
+    },
+    {
+      "type": "hypothesis",
+      "id": "4f96c22fcc66e457",
+      "score": 41.300373,
+      "title": "How Long Does a Broken Telescope Linger in the Model?",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/how-long-does-a-broken-telescope-linger-in-the-model-4f96c22fcc66e457"
+    },
+    {
+      "type": "hypothesis",
+      "id": "efa50f62a4bcfbf7",
+      "score": 39.979996,
+      "title": "Spending Replay Bytes Where Gradients Break",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/spending-replay-bytes-where-gradients-break-efa50f62a4bcfbf7"
+    },
+    {
+      "type": "hypothesis",
+      "id": "9f938ea64016af8e",
+      "score": 36.444588,
+      "title": "Repairing Scanner Shift at the Input of a Locked 3D Segmenter",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/repairing-scanner-shift-at-the-input-of-a-locked-3d-segmenter-9f938ea64016af8e"
+    },
+    {
+      "type": "hypothesis",
+      "id": "8016b73de5484b27",
+      "score": 33.237347,
+      "title": "Band-wise Step Sizes for Continual Neural Fields",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/band-wise-step-sizes-for-continual-neural-fields-8016b73de5484b27"
+    },
+    {
+      "type": "hypothesis",
+      "id": "21ad7d501479afab",
+      "score": 33.171318,
+      "title": "Re-dressed Simulator Replay for Continual Sim-to-Real Segmentation",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/re-dressed-simulator-replay-for-continual-sim-to-real-segmentation-21ad7d501479afab"
+    }
+  ]
+}

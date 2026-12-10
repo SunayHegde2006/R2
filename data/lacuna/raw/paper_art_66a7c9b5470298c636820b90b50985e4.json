@@ -1,0 +1,208 @@
+{
+  "type": "paper",
+  "id": "art_66a7c9b5470298c636820b90b50985e4",
+  "context_key": "paper:art_66a7c9b5470298c636820b90b50985e4",
+  "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+  "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture/version/art_66a7c9b5470298c636820b90b50985e4",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture/version/art_66a7c9b5470298c636820b90b50985e4/md",
+  "summary_markdown": "## TL;DR\nStandard Mixture-of-Experts (MoE) architectures rely on auxiliary losses to prevent expert starvation, but these extra loss terms inject conflicting gradients that harm language model performance. This paper introduces **Loss-Free Balancing**, an approach that controls routing purely through dynamically adjusted, expert-wise gating biases based on past load feedback. By eliminating auxiliary loss entirely, it avoids gradient interference and future token leakage while achieving lower perplexity and nearly ideal load balance.\n\n---\n\n## What Problem Does This Paper Address?\nIn sparse MoE models, each token is routed to only a subset ($K$) of total ($N$) feed-forward experts. Without intervention, MoE routers suffer from **routing collapse** (where a handful of experts process almost all tokens while others starve) and severe load imbalance, which creates GPU memory and compute bottlenecks under expert parallelism.\n\nHistorically, models have relied on an **auxiliary load-balancing loss**. However, this introduces an unavoidable dilemma:\n- A weak auxiliary loss fails to prevent load imbalance.\n- A strong auxiliary loss enforces balance but generates \"interference gradients\" that directly compete with the primary language modeling objective, degrading final performance.\n\nAlternative approaches like **Expert Choice (EC)**—where experts select top tokens instead of tokens selecting experts—guarantee perfect balance but violate the causal constraint of autoregressive language models, leaking information from future tokens into current predictions.\n\n---\n\n## Methods\nThe authors propose **Loss-Free Balancing**, shifting load balancing from an optimization loss to a closed-loop feedback control mechanism:\n\n1. **Biased Top-$K$ Routing**: An expert-specific bias $b_i$ is added to each expert's routing score $s_{i,t}$ strictly during top-$K$ selection:\n   $$\\text{Selected if } s_{i,t} + b_i \\in \\text{TopK}(\\{s_{j,t} + b_j\\}_{j=1}^N, K)$$\n   Crucially, this bias is only used for discrete routing decisions; the actual softmax or sigmoid weighting applied to the expert's output remains unbiased ($s_{i,t}$).\n2. **Dynamic Bias Feedback Update**: After each training step, the framework tallies the token count $c_i$ assigned to each expert across the batch against the ideal average $\\overline{c}_i$. The load violation error is $e_i = \\overline{c}_i - c_i$. The bias is updated via:\n   $$b_i \\leftarrow b_i + u \\cdot \\text{sign}(e_i)$$\n   Overloaded experts see their bias decrease, while underloaded experts see it increase.\n3. **Causality Preservation**: Biases are updated exclusively using historical batch counts, ensuring no future token information within the current sequence leaks backward.\n\n---\n\n## Datasets\n- **Training Corpus**: A proprietary multilingual dataset developed by DeepSeek-AI, encompassing web text, mathematics, source code, and published literature.\n- **Tokenizer**: Byte-pair encoding (BPE) trained via Hugging Face Tokenizers with a 32,000-token vocabulary.\n- **Evaluation Set**: A held-out validation split of approximately 70 million tokens reserved from the training corpus to measure validation perplexity and load violation.\n\n---\n\n## Key Insights and Ideas\n- **Decoupling routing distribution from gradients**: Traditional auxiliary losses force the routing network's weights to optimize simultaneously for expert competence and artificial uniform distribution. Adjusting an external bias vector breaks this tension, allowing the router weights to follow the language modeling objective cleanly.\n- **Quantifying and exposing \"Future Token Leakage\"**: The authors prove theoretically that Expert Choice (EC) routing can leak more than $K \\log_2\\left(\\frac{1-R}{R}\\right)$ bits per token (over 50 bits/token for a 9-layer MoE with 16 experts). They empirically demonstrate that reducing chunk sizes in EC causes artificial, deceptive drops in training loss (~10%), which vanish when tokens are shuffled across chunks.\n- **Natural synergy with Expert Parallelism (EP)**: As the computation batch size scales with data and expert parallel dimensions, the per-step batch distribution approaches the global distribution, causing load violation to drop significantly—whereas auxiliary loss methods plateau.\n\n---\n\n## Key Results\nThe authors evaluated models using the fine-grained DeepSeekMoE architecture using sigmoid gating, measuring balance via **MaxVio** (Maximal Violation from ideal load):\n\n| Model Size | Tokens | Strategy | Validation PPL | MaxVio (Global) |\n| :--- | :--- | :--- | :--- | :--- |\n| **1B** | 100B | Loss-Controlled ($\\alpha = 0.001$) | 9.56 | 0.72 |\n| **1B** | 100B | **Loss-Free (Ours)** | **9.50** | **0.04** |\n| **3B** | 200B | Loss-Controlled ($\\alpha = 0.001$) | 7.97 | 0.52 |\n| **3B** | 200B | **Loss-Free (Ours)** | **7.92** | **0.04** |\n\n- **MaxVio Reduction**: Loss-Free Balancing achieved a global maximum load violation of just **0.04** (an order of magnitude lower than auxiliary loss baselines).\n- **Ablations on Update Rules**: Additive bias with a sign step ($u = 0.001$) outperformed proportional updates ($u \\cdot e_i$) and multiplicative scaling ($s_{i,t} \\cdot b_i$).\n- **Softmax Compatibility**: When adapted to standard softmax gating, Loss-Free Balancing likewise surpassed the baseline (PPL 9.599 vs. 9.604; MaxVio 0.027 vs. 0.937).\n\n---\n\n## Limitations and Future Work\n- **Hyperparameter Sensitivity**: The update rate $u$ requires calibration: setting it too small ($u = 0.0001$) causes sluggish initial balancing, while setting it too high ($u = 0.01$) induces late-stage routing oscillations.\n- **Scale of Evaluation**: Experiments were conducted on 1B and 3B parameter models trained on up to 200B tokens; validation on frontier-scale models (>100B parameters) and multi-trillion token regimes was not covered in this paper.\n- **Gating Sensitivity**: Under softmax gating, the mutual normalization across all experts makes the routing gaps fragile, requiring a proportional update variant ($b_i + u \\cdot e_i$) rather than the simpler sign-based update used for sigmoid gates.",
+  "conference": "OpenReview",
+  "year": 2025,
+  "published_date": "2024-08-28",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Lean Wang",
+      "id": "aut_8d934ba4571b422088c617ddb7afeaa2",
+      "url": "https://lacuna.tiptreesystems.com/author/lean-wang"
+    },
+    {
+      "name": "Huazuo Gao",
+      "id": "aut_888854cccb80414bb49ccfadc3fd7fdf",
+      "url": "https://lacuna.tiptreesystems.com/author/huazuo-gao"
+    },
+    {
+      "name": "Chenggang Zhao",
+      "id": "aut_628c87c4583b4d33a95957d51ebd8efe",
+      "url": "https://lacuna.tiptreesystems.com/author/chenggang-zhao"
+    },
+    {
+      "name": "Xu Sun",
+      "id": "aut_e288099bfa834c51956ae0c5489c5318",
+      "url": "https://lacuna.tiptreesystems.com/author/xu-sun-bx27"
+    },
+    {
+      "name": "Damai Dai",
+      "id": "aut_a877fad32e4a4840b38e2852c092ae9a",
+      "url": "https://lacuna.tiptreesystems.com/author/damai-dai"
+    }
+  ],
+  "identifiers": {
+    "openreview_url": "https://openreview.net/forum?id=y1iU5czYpE",
+    "pdf_url": "https://openreview.net/pdf/138f19eedd33952236974ad6aac9a9dcd545d462.pdf",
+    "accepted": false,
+    "source": "openreview"
+  },
+  "submission_status": "rejected",
+  "figures": [],
+  "benchmarks": [
+    {
+      "id": "bmk_37c693a77739db69",
+      "slug": "unclear",
+      "name": "unclear",
+      "url": "https://lacuna.tiptreesystems.com/benchmark/unclear",
+      "paper_count": 112,
+      "this_paper": [
+        {
+          "method": "Loss-Free Balancing (softmax gate; b_i = b_i + u*e_i, u=1e-3)",
+          "metric": "Perplexity",
+          "value": "9.599",
+          "numeric_value": 9.599,
+          "unit": null,
+          "split": null,
+          "regime": null,
+          "role": "proposed"
+        },
+        {
+          "method": "Auxiliary-loss-controlled (Loss-Controlled)",
+          "metric": "Perplexity",
+          "value": "9.604",
+          "numeric_value": 9.604,
+          "unit": null,
+          "split": null,
+          "regime": null,
+          "role": "baseline"
+        }
+      ],
+      "corpus_best": {
+        "id": "art_684dff50a1e73ec41ecc2ca08802de4a",
+        "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture",
+        "type": "paper",
+        "unit": null,
+        "year": 2024,
+        "split": null,
+        "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+        "value": "9.599",
+        "method": "Loss-Free Balancing (softmax gate; b_i = b_i + u*e_i, u=1e-3)",
+        "metric": "Perplexity",
+        "regime": null,
+        "paper_id": "art_684dff50a1e73ec41ecc2ca08802de4a",
+        "metric_key": "perplexity",
+        "numeric_value": 9.599,
+        "published_date": "2024-08-01",
+        "higher_is_better": false
+      },
+      "top_papers": [
+        {
+          "id": "art_684dff50a1e73ec41ecc2ca08802de4a",
+          "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture",
+          "type": "paper",
+          "unit": null,
+          "year": 2024,
+          "split": null,
+          "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+          "value": "9.599",
+          "method": "Loss-Free Balancing (softmax gate; b_i = b_i + u*e_i, u=1e-3)",
+          "metric": "Perplexity",
+          "regime": null,
+          "paper_id": "art_684dff50a1e73ec41ecc2ca08802de4a",
+          "metric_key": "perplexity",
+          "numeric_value": 9.599,
+          "published_date": "2024-08-01",
+          "higher_is_better": false
+        },
+        {
+          "id": "art_be844b7926f5e2bb4ff8846987b31773",
+          "url": "https://lacuna.tiptreesystems.com/work/path-constrained-mixture-of-experts",
+          "type": "paper",
+          "unit": null,
+          "year": 2026,
+          "split": "val",
+          "title": "Path-Constrained Mixture-of-Experts",
+          "value": "12.29",
+          "method": "PathB4-MoE",
+          "metric": "Perplexity",
+          "regime": null,
+          "paper_id": "art_be844b7926f5e2bb4ff8846987b31773",
+          "metric_key": "perplexity",
+          "numeric_value": 12.29,
+          "published_date": "2026-01-01",
+          "higher_is_better": false
+        },
+        {
+          "id": "art_e9b42fc2c84586aa7dcbcc77dfe267fe",
+          "url": "https://lacuna.tiptreesystems.com/work/knowledge-aware-dialogue-generation-with-hybrid-attention",
+          "type": "paper",
+          "unit": null,
+          "year": 2021,
+          "split": null,
+          "title": "Knowledge-aware Dialogue Generation with Hybrid Attention (Student Abstract)",
+          "value": "38.69",
+          "method": "HADG (ours)",
+          "metric": "perplexity",
+          "regime": null,
+          "paper_id": "art_e9b42fc2c84586aa7dcbcc77dfe267fe",
+          "metric_key": "perplexity",
+          "numeric_value": 38.69,
+          "published_date": "2021-01-01",
+          "higher_is_better": false
+        }
+      ]
+    }
+  ],
+  "presentation_artifact_id": "art_684dff50a1e73ec41ecc2ca08802de4a",
+  "version_count": 2,
+  "versions": [
+    {
+      "membership_id": "pam_ba6da276c9e3ca0b295fc37c65af518f",
+      "artifact_id": "art_684dff50a1e73ec41ecc2ca08802de4a",
+      "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=9CZeY93aoU",
+      "source_label": "arXiv, OpenReview",
+      "published_at": null,
+      "year": 2024,
+      "venue": "arxiv",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_684dff50a1e73ec41ecc2ca08802de4a",
+        "art_00d59dd7485444a88f920c01f8565ecd",
+        "art_3b9294630f5adc68f86cd6acd3ba8f7d"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture"
+    },
+    {
+      "membership_id": "pam_520bf1bcee40c88ffadad73ba42efd84",
+      "artifact_id": "art_66a7c9b5470298c636820b90b50985e4",
+      "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=y1iU5czYpE",
+      "source_label": "OpenReview",
+      "published_at": null,
+      "year": 2025,
+      "venue": "OpenReview",
+      "submission_venue": "ICLR 2025",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": false,
+      "representation_artifact_ids": [
+        "art_66a7c9b5470298c636820b90b50985e4",
+        "art_124fbdfd770c42700a63f5f732f3c885",
+        "art_1be3e906a6c14b57a11f0621f429ad8a"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture/version/art_66a7c9b5470298c636820b90b50985e4"
+    }
+  ],
+  "artifact_id": "art_66a7c9b5470298c636820b90b50985e4"
+}

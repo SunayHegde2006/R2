@@ -1,0 +1,113 @@
+{
+  "query": "training dynamics convergence speedup optimization",
+  "type_filter": "hypothesis",
+  "total_results": 4593,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "a5854b434c06a6da",
+      "score": 89.57036,
+      "title": "Linear Speedup for Federated Bayesian Optimization Under Client Heterogeneity",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/linear-speedup-for-federated-bayesian-optimization-under-client-heterogeneity-a5854b434c06a6da"
+    },
+    {
+      "type": "hypothesis",
+      "id": "51a0bd9803bd6274",
+      "score": 65.88584,
+      "title": "Certified Speedups for Diffusion Language Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/certified-speedups-for-diffusion-language-models-51a0bd9803bd6274"
+    },
+    {
+      "type": "hypothesis",
+      "id": "d9f62262fbb51f23",
+      "score": 62.29473,
+      "title": "Are \"Lossless\" Speech Recognition Speedups Lossless for Everyone?",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/are-lossless-speech-recognition-speedups-lossless-for-everyone-d9f62262fbb51f23"
+    },
+    {
+      "type": "hypothesis",
+      "id": "6bb07287dc785ee1",
+      "score": 61.83329,
+      "title": "Temporal Frame Stacking Speedups Depend on the Hardware",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/temporal-frame-stacking-speedups-depend-on-the-hardware-6bb07287dc785ee1"
+    },
+    {
+      "type": "hypothesis",
+      "id": "97a155348f159593",
+      "score": 58.8118,
+      "title": "Recall or Reformulation? Measuring Memorization in LLM Code Speedups",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/recall-or-reformulation-measuring-memorization-in-llm-code-speedups-97a155348f159593"
+    },
+    {
+      "type": "hypothesis",
+      "id": "cd35e8bc05914495",
+      "score": 56.748745,
+      "title": "Duplicate-and-Diverge Growth for Dynamic Sparse Training",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/duplicate-and-diverge-growth-for-dynamic-sparse-training-cd35e8bc05914495"
+    },
+    {
+      "type": "hypothesis",
+      "id": "f4be3bc47950cc3d",
+      "score": 56.110966,
+      "title": "Tracing Leaked Shared Representations in Federated Reinforcement Learning Without Losing the Speedup",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/tracing-leaked-shared-representations-in-federated-reinforcement-learning-f4be3bc47950cc3d"
+    },
+    {
+      "type": "hypothesis",
+      "id": "c8cbd3ca9a198caa",
+      "score": 55.4344,
+      "title": "Dynamic Hyperedge Training for Many-Body Protein Prediction",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/dynamic-hyperedge-training-for-many-body-protein-prediction-c8cbd3ca9a198caa"
+    },
+    {
+      "type": "hypothesis",
+      "id": "726fed258a50d857",
+      "score": 55.4344,
+      "title": "Queue-Aware Layer Budgets for Dynamic Sparse Training",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/queue-aware-layer-budgets-for-dynamic-sparse-training-726fed258a50d857"
+    },
+    {
+      "type": "hypothesis",
+      "id": "9bbe545b208be2d8",
+      "score": 54.778633,
+      "title": "Warm Starts That Survive Dynamics Drift for Onboard Trajectory Optimization",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/warm-starts-that-survive-dynamics-drift-for-onboard-trajectory-optimization-9bbe545b208be2d8"
+    },
+    {
+      "type": "hypothesis",
+      "id": "fa94fac7d51169fb",
+      "score": 54.585716,
+      "title": "Cross-Fitted Training Dynamics for Denoising Self-Truthifying Preference Loops",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/cross-fitted-training-dynamics-for-denoising-self-truthifying-preference-loops-fa94fac7d51169fb"
+    },
+    {
+      "type": "hypothesis",
+      "id": "8c23f0428910e019",
+      "score": 53.749374,
+      "title": "Boundary Exposure: When Integer Grid-Code Speedups Survive Real Data",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/boundary-exposure-when-integer-grid-code-speedups-survive-real-data-8c23f0428910e019"
+    },
+    {
+      "type": "hypothesis",
+      "id": "09a50f545b45135d",
+      "score": 53.231728,
+      "title": "Pruning the Algebra, Not the Weights: Cheap Speedups for Complex and Hypercomplex Networks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/pruning-the-algebra-not-the-weights-cheap-speedups-for-complex-and-hypercomplex-09a50f545b45135d"
+    },
+    {
+      "type": "hypothesis",
+      "id": "27057be50a752541",
+      "score": 50.153114,
+      "title": "Random Dynamics, Learned Eyes: Training Video Encoders Through a Frozen Reservoir Predictor",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/random-dynamics-learned-eyes-training-video-encoders-through-a-frozen-reservoir-27057be50a752541"
+    },
+    {
+      "type": "hypothesis",
+      "id": "c254aa39e9929b3e",
+      "score": 49.35621,
+      "title": "Recycling Transients: Dynamic Gaussian Actors for Sim-to-Real Policy Training",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/recycling-transients-dynamic-gaussian-actors-for-sim-to-real-policy-training-c254aa39e9929b3e"
+    }
+  ],
+  "partial_match": true
+}

@@ -1,0 +1,129 @@
+{
+ "data/lacuna/raw\\paper_arXiv_2603.01092.json": {
+  "title": "The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions",
+  "arxiv": "2603.01092",
+  "doi": null,
+  "year": 2026,
+  "authors": [
+   "Alejandro H. Artiles",
+   "Martin Weiss",
+   "Levin Brinkmann",
+   "Iyad Rahwan",
+   "Bernhard Sch\u00f6lkopf",
+   "Christopher Pal",
+   "Hugo Larochelle",
+   "Anirudh Goyal",
+   "Nasim Rahaman"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/the-alien-space-of-science",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_arXiv_2606.26246.json": {
+  "title": "Lacuna: A Research Map for Machine Learning Problem Formulation",
+  "arxiv": null,
+  "doi": null,
+  "year": 2026,
+  "authors": [
+   "Martin Weiss",
+   "Alejandro Hernandez",
+   "Yacine Mkhinini",
+   "Miles Q. Li",
+   "Christopher Pal",
+   "Hugo Larochelle",
+   "Nasim Rahaman"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_art_3cdeb59b7ee82c3023a6230ec72b38f8.json": {
+  "title": "Formal Synthesis of Lyapunov Neural Networks",
+  "arxiv": null,
+  "doi": "10.1109/lcsys.2020.3005328",
+  "year": 2021,
+  "authors": [
+   "Alessandro Abate",
+   "Daniele Ahmed",
+   "Mirco Giacobbe",
+   "Andrea Peruffo"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/formal-synthesis-of-lyapunov-neural-networks",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_art_66a7c9b5470298c636820b90b50985e4.json": {
+  "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+  "arxiv": null,
+  "doi": null,
+  "year": 2025,
+  "authors": [
+   "Lean Wang",
+   "Huazuo Gao",
+   "Chenggang Zhao",
+   "Xu Sun",
+   "Damai Dai"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/auxiliary-loss-free-load-balancing-strategy-for-mixture/version/art_66a7c9b5470298c636820b90b50985e4",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_art_8b0220af429d93b06d77b6925f2b8aa1.json": {
+  "title": "Rethinking Convergence in MoE Training: The Role of Routing Sparsity",
+  "arxiv": null,
+  "doi": null,
+  "year": 2026,
+  "authors": [
+   "Weihao Zhu",
+   "Long Shi",
+   "Kang Wei",
+   "Zhe Wang",
+   "Yipeng Zhou",
+   "Haixia Zhang"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/rethinking-convergence-in-moe-training-the-role",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_art_9d42315864c224ca1628291bfd789533.json": {
+  "title": "$\\phi$-Balancing for Mixture-of-Experts Training",
+  "arxiv": null,
+  "doi": null,
+  "year": 2026,
+  "authors": [
+   "Lizhang Chen",
+   "Jonathan Li",
+   "Qi Wang",
+   "Runlong Liao",
+   "Shuozhe Li",
+   "Chen Liang",
+   "Ni Lao",
+   "qiang liu"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/phi-balancing-for-mixture-of-experts-training",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_art_b2b3615bfdbbd289a44d14aea502e42e.json": {
+  "title": "Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks",
+  "arxiv": "2512.06784",
+  "doi": null,
+  "year": 2025,
+  "authors": [
+   "Long Shi",
+   "Bingyan Ou",
+   "Kang Wei",
+   "Weihao Zhu",
+   "Zhe Wang",
+   "Zhiyong Chen"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/stable-moe-lyapunov-based-token-routing-for-distributed",
+  "venue": null
+ },
+ "data/lacuna/raw\\paper_art_d08a95b489137077d984091af9f37010.json": {
+  "title": "Dissipativity Theory for Nesterov's Accelerated Method",
+  "arxiv": null,
+  "doi": null,
+  "year": 2017,
+  "authors": [
+   "Bin Hu",
+   "Laurent Lessard"
+  ],
+  "url": "https://lacuna.tiptreesystems.com/work/dissipativity-theory-for-nesterovs-accelerated-method",
+  "venue": null
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "query": "FashionMNIST clothing recognition benchmark",
+  "type_filter": "resource",
+  "total_results": 1,
+  "results": [
+    {
+      "type": "resource",
+      "id": "art_8d8fda496bde49e1a776c658791822dc",
+      "score": 39.42029,
+      "title": "lizhou21/hanfu-bench",
+      "artifact_type": "dataset",
+      "resource_kind": "dataset",
+      "provider": "huggingface",
+      "provider_key": "dataset:lizhou21/hanfu-bench",
+      "description": "Dataset Card for Dataset Name Official Dataset for Hanfu-Bench: A Multimodal Benchmark on Cross-Temporal Cultural Understanding and Transcreation Official Code:TemporalCulture Dataset License Statement This dataset is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) license. Core License Terms Attribution (BY): Users must give appropriate credit to the original author(s) of the dataset.… See the full description on the dataset page: https://huggingface.co/datasets/lizhou21/hanfu-bench.",
+      "canonical_url": "https://huggingface.co/datasets/lizhou21/Hanfu-Bench",
+      "is_fork": false,
+      "is_archived": false,
+      "license": "",
+      "access": "gated",
+      "programming_language": "",
+      "stars": 0,
+      "forks": 0,
+      "downloads": 17,
+      "likes": 8,
+      "linked_author_count": 0,
+      "linked_paper_count": 2,
+      "linked_direction_count": 2,
+      "kind": "dataset",
+      "context_url": "https://lacuna.tiptreesystems.com/resource/lizhou21-hanfu-bench/art_8d8fda496bde49e1a776c658791822dc",
+      "url": "https://huggingface.co/datasets/lizhou21/Hanfu-Bench"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "art_615885fd968846d6a34ea1f8d51b0946",
+  "kind": "codebase",
+  "provider": "github",
+  "provider_key": "google-research/vmoe",
+  "title": "google-research/vmoe",
+  "url": "https://github.com/google-research/vmoe",
+  "summary": "Scaling Vision with Sparse Mixture of Experts This repository contains the code for training and fine-tuning Sparse MoE models for vision (V-MoE) on ImageNet-21k, reproducing the results presented in the paper: Scaling Vision with Sparse Mixture of Experts, by Carlos Riquelme, Joan Puigcerver, Basil Mustafa, Maxim Neumann, Rodolphe Jenatton, André Susano Pinto, Daniel Keysers, and Neil Houlsby. We will soon provide…",
+  "facets": {
+    "access": "public",
+    "is_fork": false,
+    "archived": false,
+    "license": "Apache-2.0",
+    "programming_language": "Jupyter Notebook"
+  },
+  "metrics": {
+    "stars": 726,
+    "forks": 56
+  },
+  "publications": [
+    {
+      "paper_id": "art_0090c695e8074afa97d75924b23af6af",
+      "title": "Scaling Vision with Sparse Mixture of Experts",
+      "relationship": "official_code_for",
+      "basis": "Confirmed by the paper and resource",
+      "venue": "neurips",
+      "year": "2021",
+      "evidence_url": "https://github.com/google-research/vmoe"
+    }
+  ],
+  "revision": "1030c713e7c0db5e12bb1a8cd1164d2c63b7b401",
+  "provider_updated_at": "2026-07-22T20:00:33Z",
+  "collected_at": "2026-07-28T16:42:34.062250Z",
+  "content_excerpt": "Scaling Vision with Sparse Mixture of Experts This repository contains the code for training and fine-tuning Sparse MoE models for vision (V-MoE) on ImageNet-21k, reproducing the results presented in the paper: Scaling Vision with Sparse Mixture of Experts, by Carlos Riquelme, Joan Puigcerver, Basil Mustafa, Maxim Neumann, Rodolphe Jenatton, André Susano Pinto, Daniel Keysers, and Neil Houlsby. We will soon provide a colab analysing one of the models that we have released, as well as \"config\" files to train from scratch and fine-tune checkpoints. Stay tuned. We also provide checkpoints, a notebook, and a config for Efficient Ensemble of Experts (E 3 ), presented in the paper: Sparse MoEs meet Efficient Ensembles, by James Urquhart Allingham, Florian Wenzel, Zelda E Mariet, Basil Mustafa, Joan Puigcerver, Neil Houlsby, Ghassen Jerfel, Vincent Fortuin, Balaji Lakshminarayanan, Jasper Snoek, Dustin Tran,Carlos Riquelme Ruiz, and Rodolphe Jenatton. Installation Simply clone this repository. The file `requirements.txt` contains the requirements that can be installed via PyPi. However, we recommend installing `jax`, `flax` and `optax` directly from GitHub, since we use some of the…",
+  "mentioned_resources": [
+    {
+      "kind": "codebase",
+      "provider": "github",
+      "url": "https://github.com/google-research/vision_transformer",
+      "source": "README"
+    },
+    {
+      "kind": "codebase",
+      "provider": "github",
+      "url": "https://github.com/tensorflow/tpu",
+      "source": "README"
+    }
+  ],
+  "directions": [
+    {
+      "direction_id": "txn_3f3efe76f0f547a7b43b847b49fcbbbc",
+      "cluster_id": 21478,
+      "title": "Conditional Computation via Sparse Mixture of Experts",
+      "linked_paper_count": 2
+    },
+    {
+      "direction_id": "txn_f7347b3256914ccba2dd4a4deb1fad78",
+      "cluster_id": 21100,
+      "title": "Dynamic Expert Allocation in Mixture of Experts",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_300932b2673248488b45f13e63cc3d51",
+      "cluster_id": 12390,
+      "title": "Mitigating Expert Collapse in Sparse Mixture of Experts",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_d2df8b087a3f49d6b9cb473fe74f652a",
+      "cluster_id": 18195,
+      "title": "Mitigating the All-to-All Communication Bottleneck in Distributed MoEs",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_0b9a1c9e816d45a98fe6672aa75816df",
+      "cluster_id": 22982,
+      "title": "Addressing the Dense Model Scaling Bottleneck",
+      "linked_paper_count": 1
+    }
+  ],
+  "resource_id": "art_615885fd968846d6a34ea1f8d51b0946"
+}

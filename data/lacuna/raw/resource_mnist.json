@@ -1,0 +1,154 @@
+{
+  "id": "art_b0c3baed2d1943a7885e8a17d4b0b222",
+  "kind": "dataset",
+  "provider": "huggingface",
+  "provider_key": "dataset:ylecun/mnist",
+  "title": "ylecun/mnist",
+  "url": "https://huggingface.co/datasets/ylecun/mnist",
+  "summary": "Dataset Card for MNIST Dataset Summary The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases. There are 60,000 images in the training dataset and 10,000 images in the validation dataset, one class per digit so a total of 10 classes, with 7,000 images (6,000 train images and 1,000 test images) per class. Half of the image were drawn by Census Bureau…",
+  "facets": {
+    "access": "public",
+    "is_fork": false,
+    "archived": false,
+    "languages": [
+      "en"
+    ],
+    "tasks": [
+      "image-classification"
+    ],
+    "modalities": [
+      "image"
+    ],
+    "size_categories": [
+      "10K<n<100K"
+    ]
+  },
+  "metrics": {
+    "downloads": 107783,
+    "likes": 261
+  },
+  "publications": [
+    {
+      "paper_id": "art_2c2df866b3d54cb280672fb6b416acd4",
+      "title": "From Embeddings to Equations: Genetic-Programming Surrogates for Interpretable Transformer Classification",
+      "relationship": "uses_dataset",
+      "basis": "Paper uses this dataset",
+      "venue": "arxiv",
+      "year": "2025",
+      "location": "PDF page 15",
+      "evidence_url": "https://huggingface.co/datasets/ylecun/mnist"
+    },
+    {
+      "paper_id": "art_32cd5ed334284382be5ccdfea7181aae",
+      "title": "Mixed-curvature decision trees and random forests",
+      "relationship": "uses_dataset",
+      "basis": "Paper uses this dataset",
+      "venue": "icml",
+      "year": "2025",
+      "location": "PDF page 30",
+      "evidence_url": "https://huggingface.co/datasets/ylecun/mnist"
+    },
+    {
+      "paper_id": "art_967961b184bf41b09d91f9c2d6e36cd5",
+      "title": "On Path to Multimodal Generalist: General-Level and General-Bench",
+      "relationship": "uses_dataset",
+      "basis": "Paper uses this dataset",
+      "venue": "icml",
+      "year": "2025",
+      "location": "PDF page 51",
+      "evidence_url": "https://huggingface.co/datasets/ylecun/mnist"
+    }
+  ],
+  "hf_dataset_id": "ylecun/mnist",
+  "posttrain_metadata": {
+    "domains": [
+      "multimodal"
+    ],
+    "stages": [],
+    "formats": [
+      "parquet"
+    ],
+    "size_categories": [
+      "10K<n<100K"
+    ],
+    "ungated": true,
+    "contamination_hygiene": {
+      "risk_level": "low_training_corpus",
+      "matched_eval_benchmarks": [],
+      "guidance": "Training corpus; run standard n-gram decontamination against target evaluation splits before training."
+    }
+  },
+  "revision": "77f3279092a1c1579b2250db8eafed0ad422088c",
+  "provider_updated_at": "2024-08-08T06:07:00.000Z",
+  "collected_at": "2026-07-28T21:44:46.529090Z",
+  "content_excerpt": "annotations_creators: expert-generated language_creators: found language: en license: mit multilinguality: monolingual size_categories: 10K<n<100K source_datasets: extended|other-nist task_categories: image-classification task_ids: multi-class-image-classification paperswithcode_id: mnist pretty_name: MNIST dataset_info: config_name: mnist features: name: image dtype: image name: label dtype: class_label: names: '0': '0' '1': '1' '2': '2' '3': '3' '4': '4' '5': '5' '6': '6' '7': '7' '8': '8' '9': '9' splits: name: train num_bytes: 17223300.0 num_examples: 60000 name: test num_bytes: 2875182.0 num_examples: 10000 download_size: 18157506 dataset_size: 20098482.0 configs: config_name: mnist data_files: split: train path: mnist/train-* split: test path: mnist/test-* default: true Dataset Card for MNIST Table of Contents Dataset Description Dataset Summary Supported Tasks and Leaderboards Languages Dataset Structure Data Instances Data Fields Data Splits Dataset Creation Curation Rationale Source Data Annotations Personal and Sensitive Information Considerations for Using the Data Social Impact of Dataset Discussion of Biases Other Known Limitations Additional Information Dataset…",
+  "directions": [
+    {
+      "direction_id": "txn_2faa3e2db961492ebe2a7ac70cfe60f1",
+      "cluster_id": 20343,
+      "title": "Representation Learning in Mixed Curvature Product Spaces",
+      "linked_paper_count": 2
+    },
+    {
+      "direction_id": "txn_b8e089bb3a454a9fb5aad7059753be99",
+      "cluster_id": 11299,
+      "title": "Aligning Understanding and Generation in Unified Multimodal Models",
+      "linked_paper_count": 2
+    },
+    {
+      "direction_id": "txn_18c62112cff146b291f99f02ac9e6853",
+      "cluster_id": 23109,
+      "title": "Cross-Modal Interference in Multimodal Large Language Models",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_c04f4458c8b240e3acaa64f577d2513a",
+      "cluster_id": 26220,
+      "title": "Post-Hoc Logit Scaling for Probability Calibration",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_9691226a12154ae09c36acdb9168d123",
+      "cluster_id": 25068,
+      "title": "Taming the Combinatorial Explosion in Symbolic Regression",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_53abc02832934c2eb77e2bae14f46e83",
+      "cluster_id": 12915,
+      "title": "The Limitations of Axis-Aligned Splits in Decision Trees",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_6db3f8e2a4464826968cf04b71efc2bf",
+      "cluster_id": 26210,
+      "title": "The Computational Overhead of Non-Euclidean Deep Learning",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_535fa98d07474fd28853ba9f414bbe60",
+      "cluster_id": 23223,
+      "title": "Decomposing High Dimensional Embeddings into Interpretable Concepts",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_abbd6509c6b44738af1bdf9cb85e01cf",
+      "cluster_id": 13427,
+      "title": "Bridging the Local to Global Interpretability Gap",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_d1c1255ba33b41c8a8a88c3d16931edb",
+      "cluster_id": 3238,
+      "title": "Harmonic Mean Aggregation for Balanced Performance Evaluation",
+      "linked_paper_count": 1
+    },
+    {
+      "direction_id": "txn_7d23f6693a504e7e9b800547a11e9c1e",
+      "cluster_id": 23736,
+      "title": "Learning in Mixed-Curvature Latent Spaces",
+      "linked_paper_count": 1
+    }
+  ],
+  "resource_id": "art_b0c3baed2d1943a7885e8a17d4b0b222"
+}

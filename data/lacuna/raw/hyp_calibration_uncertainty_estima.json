@@ -1,0 +1,113 @@
+{
+  "query": "calibration uncertainty estimation deep networks",
+  "type_filter": "hypothesis",
+  "total_results": 2437,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "7c5053195ebbab9f",
+      "score": 78.27085,
+      "title": "Uncertainty That Follows the Chart: Conformal Calibration by Modality Availability",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/uncertainty-that-follows-the-chart-conformal-calibration-by-modality-7c5053195ebbab9f"
+    },
+    {
+      "type": "hypothesis",
+      "id": "6eb7c5af2adebacc",
+      "score": 67.717606,
+      "title": "Calibration Tension as a Pareto Front: Honest Uncertainty Bands for Scintillator Non-Linearity",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/calibration-tension-as-a-pareto-front-honest-uncertainty-bands-for-scintillator-6eb7c5af2adebacc"
+    },
+    {
+      "type": "hypothesis",
+      "id": "2a1f8f1b7d7a4bc9",
+      "score": 66.35898,
+      "title": "Calibration-Free Array Estimation from Gain-Invariant Pseudo-Covariance Ratios",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/calibration-free-array-estimation-from-gain-invariant-pseudo-covariance-ratios-2a1f8f1b7d7a4bc9"
+    },
+    {
+      "type": "hypothesis",
+      "id": "18eb6d4aa30aa365",
+      "score": 62.893005,
+      "title": "Calibration-in-the-Loop Training for Subthreshold Analog Recurrent Networks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/calibration-in-the-loop-training-for-subthreshold-analog-recurrent-networks-18eb6d4aa30aa365"
+    },
+    {
+      "type": "hypothesis",
+      "id": "395057b60cdd791c",
+      "score": 59.420563,
+      "title": "Null-Space Conformal Uncertainty for Deep Diffuse Optical Reconstruction",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/null-space-conformal-uncertainty-for-deep-diffuse-optical-reconstruction-395057b60cdd791c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "9358e2bac1e66f5e",
+      "score": 59.351177,
+      "title": "Where Registration Networks Downsample, Their Uncertainty Goes Blind",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/where-registration-networks-downsample-their-uncertainty-goes-blind-9358e2bac1e66f5e"
+    },
+    {
+      "type": "hypothesis",
+      "id": "334adf6037b7adf5",
+      "score": 59.129562,
+      "title": "Continual Distillation of Ensemble Uncertainty into One Network",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/continual-distillation-of-ensemble-uncertainty-into-one-network-334adf6037b7adf5"
+    },
+    {
+      "type": "hypothesis",
+      "id": "ee6b3a6dd72aad86",
+      "score": 55.93396,
+      "title": "Uncertainty Through the Fixed Point: Linearized Laplace for Deep Equilibrium Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/uncertainty-through-the-fixed-point-linearized-laplace-for-deep-equilibrium-ee6b3a6dd72aad86"
+    },
+    {
+      "type": "hypothesis",
+      "id": "e42f4c46030e9a15",
+      "score": 55.666416,
+      "title": "Kinematic Deep Supervision for Tiny-Person Pose Estimation",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/kinematic-deep-supervision-for-tiny-person-pose-estimation-e42f4c46030e9a15"
+    },
+    {
+      "type": "hypothesis",
+      "id": "2148b462bb1e91c7",
+      "score": 54.91307,
+      "title": "Sharing Light-Curve Uncertainty Across a Moving Satellite Network",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/sharing-light-curve-uncertainty-across-a-moving-satellite-network-2148b462bb1e91c7"
+    },
+    {
+      "type": "hypothesis",
+      "id": "671a19dab5a5221a",
+      "score": 50.798843,
+      "title": "Removing Scanner Uncertainty While Keeping Reader Uncertainty",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/removing-scanner-uncertainty-while-keeping-reader-uncertainty-671a19dab5a5221a"
+    },
+    {
+      "type": "hypothesis",
+      "id": "a8c0e931ecede5ab",
+      "score": 50.798794,
+      "title": "Disc-Shaped Alpha-Cuts for Cheap Uncertainty Bounds in Complex-Valued Networks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/disc-shaped-alpha-cuts-for-cheap-uncertainty-bounds-in-complex-valued-networks-a8c0e931ecede5ab"
+    },
+    {
+      "type": "hypothesis",
+      "id": "fc33ef25f2a9d6aa",
+      "score": 49.714767,
+      "title": "Jacobian Rank Screening for Deep Graph Networks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/jacobian-rank-screening-for-deep-graph-networks-fc33ef25f2a9d6aa"
+    },
+    {
+      "type": "hypothesis",
+      "id": "d9844e874c47bc63",
+      "score": 49.672173,
+      "title": "All-Pass Backpropagation for Deep Graph Networks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/all-pass-backpropagation-for-deep-graph-networks-d9844e874c47bc63"
+    },
+    {
+      "type": "hypothesis",
+      "id": "6b7d0e62d9155d90",
+      "score": 49.670494,
+      "title": "Consensus-Null Initialization for Deep Graph Networks",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/consensus-null-initialization-for-deep-graph-networks-6b7d0e62d9155d90"
+    }
+  ],
+  "partial_match": true
+}

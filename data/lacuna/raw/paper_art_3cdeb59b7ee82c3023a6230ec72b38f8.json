@@ -1,0 +1,131 @@
+{
+  "type": "paper",
+  "id": "art_3cdeb59b7ee82c3023a6230ec72b38f8",
+  "context_key": "paper:art_3cdeb59b7ee82c3023a6230ec72b38f8",
+  "title": "Formal Synthesis of Lyapunov Neural Networks",
+  "url": "https://lacuna.tiptreesystems.com/work/formal-synthesis-of-lyapunov-neural-networks",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/formal-synthesis-of-lyapunov-neural-networks/md",
+  "summary_markdown": "# Formal Synthesis of Lyapunov Neural Networks\n\n## Introduction\nEnsuring the stability of non-linear dynamical systems is a cornerstone of control engineering. A system is considered stable if it returns to or remains near an equilibrium state despite perturbations. Mathematically, this is typically established using a Lyapunov function $V(x)$—a scalar function that acts as a generalized energy metric. For a system to be stable, $V(x)$ must be positive definite and its time derivative $\\dot{V}(x)$ along the system's trajectories must be negative definite.\n\nDespite their utility, discovering Lyapunov functions for complex non-linear systems remains a significant challenge. Traditional analytical methods require deep mathematical intuition, while numerical optimization techniques often lack formal guarantees. Symbolic methods, while rigorous, typically rely on rigid polynomial templates that may not capture the nuances of complex stability regions. This paper presents a novel framework for the automated synthesis of Lyapunov Neural Networks (LNNs), combining the flexibility of deep learning with the rigor of formal verification.\n\n## The CEGIS Framework\nThe proposed approach utilizes a Counterexample-Guided Inductive Synthesis (CEGIS) loop to iteratively refine a candidate Lyapunov function. This architecture, illustrated in Figure 1, consists of two primary components: a numerical learner and a symbolic verifier.\n\n![The Counterexample-Guided Inductive Synthesis (CEGIS) architecture, featuring a neural network learner and an SMT-based verifier.](https://lacuna.tiptreesystems.com/figures/art_660cbc97688940d78f4b2256af7440e0)\n*[Formal Synthesis of Lyapunov Neural Networks, page 2](https://lacuna.tiptreesystems.com/pdf/art_c39c070a70d74bc58d89d0a4e8277506#page=2)*\n\nThe **Learner** employs a feed-forward neural network to represent the Lyapunov function $V$. To ensure the network satisfies the basic requirement $V(0)=0$, the authors design the architecture without additive biases. Furthermore, they utilize polynomial activation functions (e.g., $x^2$) and a quadratic last layer with positive weights to bias the network toward positive definiteness. The learner minimizes a custom loss function based on Leaky ReLU, which penalizes violations of the Lyapunov conditions ($V \\leq 0$ or $\\dot{V} \\geq 0$) across a set of sample points.\n\nThe **Verifier** takes the candidate network and uses a Satisfiability Modulo Theories (SMT) solver—specifically Z3—to search for any point in the continuous state space that violates the Lyapunov criteria. If such a \"counterexample\" is found, it is added to the learner's training set, and the network is retrained. This process continues until the verifier proves that no counterexamples exist within the specified domain.\n\n## Iterative Refinement and Key Insights\nThe use of neural networks as \"universal templates\" allows the framework to discover complex stability certificates without requiring the user to guess the correct polynomial degree. As the CEGIS loop progresses, the learner adapts the shape of the Lyapunov surface to accommodate the constraints imposed by the verifier's counterexamples.\n\n![Evolution of the Lyapunov function candidate through the CEGIS loop, showing how counterexamples refine the surface to satisfy stability conditions.](https://lacuna.tiptreesystems.com/figures/art_145a64915b2542f68fd5cd3d5aa3f3ef)\n*[Formal Synthesis of Lyapunov Neural Networks, page 3](https://lacuna.tiptreesystems.com/pdf/art_c39c070a70d74bc58d89d0a4e8277506#page=3)*\n\nA key advantage of this method is its ability to provide formal guarantees for what are typically considered \"black box\" models. By integrating the SMT solver, the authors transform the neural network into a \"white box\" formal certificate of asymptotic stability. Unlike previous neural approaches that only ensured \"practical\" stability (where the system stays within a small neighborhood of the origin), this framework proves that the system actually converges to the equilibrium point.\n\n## Experimental Results\nThe LNN framework was evaluated against four challenging non-linear benchmark systems. These benchmarks were selected because they do not possess simple, global polynomial Lyapunov functions, making them difficult for traditional tools. \n\nThe authors compared LNN against several state-of-the-art methods, including SOSTOOLS (numerical optimization), CBS (symbolic template-based synthesis), and NLC (a prior neural Lyapunov approach). The results demonstrated that LNN significantly outperforms existing methods in terms of both scalability and speed. \n\n*   **Wider Domains:** LNN successfully synthesized Lyapunov functions for domains with a radius up to 1000, whereas CBS and NLC often failed or timed out at a radius of 1.\n*   **Speed:** In one specific benchmark, LNN found a solution in just 0.32 seconds, compared to 54 seconds for NLC.\n*   **Robustness:** While numerical tools like SOSTOOLS are fast, they often produce ill-conditioned results that fail formal verification; LNN consistently produced robust, verifiable certificates.\n\n## Conclusion and Future Work\nThe synthesis of Lyapunov Neural Networks via a CEGIS loop represents a significant step forward in automated formal verification for dynamical systems. By bridging the gap between flexible machine learning and rigorous symbolic logic, the framework enables the discovery of stability proofs for systems that were previously intractable. \n\nWhile the current approach is highly effective for low-to-medium dimensional systems, the computational cost of SMT solvers remains a bottleneck for high-dimensional applications. Future research will focus on scaling the verifier to handle more complex systems and extending the framework to synthesize both stability proofs and controllers simultaneously through Control Lyapunov Functions (CLFs).",
+  "conference": "IEEE Control. Syst. Lett.",
+  "year": 2021,
+  "published_date": "2020-03-19",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Alessandro Abate",
+      "id": "aut_2bfd288bfddf4e14bcb38e10fae43e0a",
+      "url": "https://lacuna.tiptreesystems.com/author/alessandro-abate"
+    },
+    {
+      "name": "Daniele Ahmed",
+      "id": "",
+      "url": null
+    },
+    {
+      "name": "Mirco Giacobbe",
+      "id": "aut_aec1c638b0ad4e6e9c4d03f9707fc389",
+      "url": "https://lacuna.tiptreesystems.com/author/mirco-giacobbe"
+    },
+    {
+      "name": "Andrea Peruffo",
+      "id": "",
+      "url": null
+    }
+  ],
+  "identifiers": {
+    "doi": "10.1109/lcsys.2020.3005328",
+    "openreview_url": "https://openreview.net/forum?id=Sva55hf9YW",
+    "dblp_key": "journals/csysl/AbateAGP21",
+    "accepted": true,
+    "source": "openreview"
+  },
+  "figures": [
+    {
+      "artifact_id": "art_205c7767159b473aa74711ec66a63538",
+      "title": "Figure 2 · Formal Synthesis of Lyapunov Neural Networks",
+      "kind": "figure",
+      "page": 2,
+      "caption": "Extracted figure from page 2 of Formal Synthesis of Lyapunov Neural Networks",
+      "accessibility_alt": "Extracted figure from page 2 of Formal Synthesis of Lyapunov Neural Networks",
+      "caption_origin": "extracted",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_205c7767159b473aa74711ec66a63538"
+    },
+    {
+      "artifact_id": "art_660cbc97688940d78f4b2256af7440e0",
+      "title": "Figure 1 · Formal Synthesis of Lyapunov Neural Networks",
+      "kind": "figure",
+      "page": 2,
+      "caption": "The Counterexample-Guided Inductive Synthesis (CEGIS) architecture, featuring a neural network learner and an SMT-based verifier.",
+      "accessibility_alt": "The Counterexample-Guided Inductive Synthesis (CEGIS) architecture, featuring a neural network learner and an SMT-based verifier.",
+      "caption_origin": "generated_summary",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_660cbc97688940d78f4b2256af7440e0"
+    },
+    {
+      "artifact_id": "art_145a64915b2542f68fd5cd3d5aa3f3ef",
+      "title": "Figure 7 · Formal Synthesis of Lyapunov Neural Networks",
+      "kind": "figure",
+      "page": 3,
+      "caption": "Evolution of the Lyapunov function candidate through the CEGIS loop, showing how counterexamples refine the surface to satisfy stability conditions.",
+      "accessibility_alt": "Evolution of the Lyapunov function candidate through the CEGIS loop, showing how counterexamples refine the surface to satisfy stability conditions.",
+      "caption_origin": "generated_summary",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_145a64915b2542f68fd5cd3d5aa3f3ef"
+    }
+  ],
+  "figures_truncated": true,
+  "figures_total": 12,
+  "presentation_artifact_id": "art_3cdeb59b7ee82c3023a6230ec72b38f8",
+  "version_count": 2,
+  "versions": [
+    {
+      "membership_id": "pam_4ed2601ee7aee99bfd1d71637f0c14c5",
+      "artifact_id": "art_3cdeb59b7ee82c3023a6230ec72b38f8",
+      "title": "Formal Synthesis of Lyapunov Neural Networks",
+      "descriptor": "research_article",
+      "source_url": "https://openreview.net/forum?id=Sva55hf9YW",
+      "source_label": "DBLP, OpenReview",
+      "published_at": null,
+      "year": 2021,
+      "venue": "IEEE Control. Syst. Lett.",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_3cdeb59b7ee82c3023a6230ec72b38f8",
+        "art_76d77b2bb20545dc86f027c8177b8de6",
+        "art_c39c070a70d74bc58d89d0a4e8277506"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/formal-synthesis-of-lyapunov-neural-networks"
+    },
+    {
+      "membership_id": "pam_dc718981238f5eb605a01458308678d4",
+      "artifact_id": "art_5a6a7667d3349eb6fc5f1abc8b085526",
+      "title": "Automated Formal Synthesis of Lyapunov Neural Networks",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=ZcMELRye6C",
+      "source_label": "arXiv, OpenReview",
+      "published_at": null,
+      "year": 2020,
+      "venue": "arxiv",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": false,
+      "representation_artifact_ids": [
+        "art_5a6a7667d3349eb6fc5f1abc8b085526",
+        "art_07bd88bf6b174f0585240235f3eed1ef",
+        "art_8e8a0b69a05ae6883738e4b355e399fc"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/formal-synthesis-of-lyapunov-neural-networks/version/art_5a6a7667d3349eb6fc5f1abc8b085526"
+    }
+  ],
+  "artifact_id": "art_3cdeb59b7ee82c3023a6230ec72b38f8"
+}

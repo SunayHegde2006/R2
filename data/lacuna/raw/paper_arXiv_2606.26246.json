@@ -1,0 +1,230 @@
+{
+  "type": "paper",
+  "id": "art_8b2f3a69915130cd3360673609b785b6",
+  "context_key": "paper:art_8b2f3a69915130cd3360673609b785b6",
+  "title": "Lacuna: A Research Map for Machine Learning Problem Formulation",
+  "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning",
+  "markdown_url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning/md",
+  "summary_markdown": "## TL;DR\nLacuna is a massive, LLM-generated \"research map\" that structures over 730,000 machine learning papers into a connected graph of summaries, concept elements, research directions, and proposals. By turning isolated PDFs into pre-computed, inspectable objects accessible via web, markdown, and Model Context Protocol (MCP) interfaces, it significantly accelerates literature discovery and deep research for both human researchers and AI agents.\n\n**Lacuna today (October 2026):** 2,295,536 papers, 215,520 authors, 28,588 research directions and 25,120 research proposals, with new arXiv papers added daily.\n\n## What Problem Does This Paper Address?\nTraditional scientific literature discovery treats papers as isolated PDFs. Every time a researcher or an AI agent wants to explore a topic, they must retrieve, read, and synthesize these documents from scratch. This creates a high-cost bottleneck for exploratory search, literature reviews, and problem formulation. \n\nThe authors address this by building a reusable, pre-computed intermediate structure over the literature—a map that allows users to navigate smoothly from a broad seed topic down to concrete, grounded research hypotheses without drowning in context-window bloat or incurring massive inference costs.\n\n![Overview of the Lacuna build-map-evaluate flow](figure:art_c2751428ac694342bb2092aea1f39bc8)\n\n## Methods\nThe Lacuna build pipeline ingests records from OpenReview, OpenAlex, DBLP, and arXiv. It uses a novel multi-stage generation process:\n* **Summarization & Feature Extraction:** LLMs generate core-idea summaries, while figures are extracted using the RT-DETR object detector to create figure-rich summaries.\n* **Concept Extraction:** The pipeline extracts millions of 1-2 sentence \"concept elements\" capturing specific methods, findings, or limitations from the papers.\n* **Clustering & Synthesis:** These concepts are embedded and clustered using HDBSCAN into \"research directions\" (synthesized problem areas).\n* **Hypothesis Generation:** \"Research proposals\" are generated as candidate hypotheses sampled from these directions using Alien Science sampling.\n* **AI-Native Interfaces:** Crucially, Lacuna exposes these layers via web pages, compact markdown (`/md`), and an MCP interface designed specifically for LLM tools to navigate seamlessly.\n\n![Scale of the map's generated layers when the paper was written](figure:art_1c04940b07404e02a711612d5b07b20e)\n\n## Datasets\nThe authors evaluated Lacuna across several established and filtered machine learning benchmarks:\n* **LitSearch:** A retrieval benchmark consisting of 597 natural-language paper descriptions.\n* **Multi-XScience-CS/ML:** A machine learning-filtered slice (30 test examples) of Multi-XScience for related-work synthesis.\n* **ScholarQA-CS-ML:** A 42-prompt ML/AI subset of ScholarQA-CS, featuring expert-written literature-review questions and detailed rubrics.\n* **ReportBench-ML:** A subset of 25 core-ML survey tasks used to evaluate deep-research report generation agents.\n\n## Key Insights and Ideas\n* **Shifting Costs Upfront:** Instead of generating summaries and synthesizing connections at inference time, Lacuna pre-computes the graph. This turns a dynamic generation problem into a low-cost retrieval and navigation task.\n* **OpenReview as an Identity Anchor:** Relying on author-maintained OpenReview profiles drastically reduces author disambiguation errors (conflating researchers with shared names) compared to relying solely on external databases like DBLP or OpenAlex.\n* **Agents as First-Class Citizens:** By providing an MCP interface and clean markdown pages, Lacuna allows multi-stage deep research agents to systematically explore literature in parallel without blowing past token limits.\n\n## Key Results\n* **Retrieval & QA:** Lacuna outperforms OpenScholar v3 on LitSearch retrieval (Recall@10 of 0.538 vs. 0.424), scores higher on Multi-XScience-CS/ML related-work synthesis (4.17 vs. 3.47 out of 5), and achieves a higher rubric average on ScholarQA-CS-ML (0.694 vs. 0.672).\n* **Deep Research Agents:** A multi-stage agent built on top of the map (*Lacuna Deep Research*) significantly outperformed *GPT-Researcher* on ReportBench-ML, achieving higher citation precision (0.339 vs. 0.290) and superior report quality (7.82/10 vs. 5.24/10 on the RACE metric).\n* **Efficiency Gains:** In a fixed theorem-proving problem formulation task, using Lacuna's pre-computed markdown pages cut wall time by over 70% and reduced API costs by 75% compared to a raw PDF baseline.\n\n![Time, tool use, and cost comparison against raw PDF baseline](figure:art_23eb3906eb544338bb2f90a41f173785)\n\n## Limitations and Future Work\n* **Static/Batch Updates:** Lacuna is currently a batch-built system. Adding new papers requires rerunning pipeline stages rather than continuous, real-time ingestion. Update: since September 2026, the live map adds new arXiv papers daily.\n* **Domain Specificity:** The current map is strictly focused on machine learning literature. Expanding to broader computer science or other scientific disciplines requires new source coverage and field-specific validation.\n* **Upfront Cost:** The initial build phase (harvesting, embedding, clustering, and LLM summarization) is highly resource-intensive, though the authors note the payoff is lower cost for all subsequent navigation runs.\n",
+  "conference": "AI4Research @ ICML",
+  "year": 2026,
+  "published_date": "2026-06-24",
+  "date_precision": "day",
+  "authors": [
+    {
+      "name": "Martin Weiss",
+      "id": "aut_4255ae4f30c74278b25d471ca12cab8f",
+      "url": "https://lacuna.tiptreesystems.com/author/martin-weiss"
+    },
+    {
+      "name": "Alejandro Hernandez",
+      "id": "aut_fea31ceaa1a246ff9303f000ee1b75fa",
+      "url": "https://lacuna.tiptreesystems.com/author/alejandro-hernandez"
+    },
+    {
+      "name": "Yacine Mkhinini",
+      "id": "aut_30d73ba5b6184c6fb766accc10df9088",
+      "url": "https://lacuna.tiptreesystems.com/author/yacine-mkhinini"
+    },
+    {
+      "name": "Miles Q. Li",
+      "id": "aut_5221ed0f897a4699b6b3fe9360592afb",
+      "url": "https://lacuna.tiptreesystems.com/author/miles-q-li"
+    },
+    {
+      "name": "Christopher Pal",
+      "id": "aut_5a5a97e627ff4561b500af5e7b07e5cb",
+      "url": "https://lacuna.tiptreesystems.com/author/christopher-pal"
+    },
+    {
+      "name": "Hugo Larochelle",
+      "id": "aut_9a43ce0c12d4446283619cfb922f1e17",
+      "url": "https://lacuna.tiptreesystems.com/author/hugo-larochelle"
+    },
+    {
+      "name": "Nasim Rahaman",
+      "id": "aut_2d488243832a42729590cd85e4e65ff2",
+      "url": "https://lacuna.tiptreesystems.com/author/nasim-rahaman"
+    }
+  ],
+  "identifiers": {
+    "openreview_url": "https://openreview.net/forum?id=XcxVpNL0Pk",
+    "pdf_url": "https://openreview.net/pdf/f2d03f791ff539a1b53f9cf4391757bc13cddc03.pdf",
+    "accepted": true,
+    "source": "openreview"
+  },
+  "figures": [
+    {
+      "artifact_id": "art_c2751428ac694342bb2092aea1f39bc8",
+      "title": "Figure 1 · Lacuna: A Research Map for Machine Learning",
+      "kind": "figure",
+      "page": 2,
+      "caption": "Figure 1. Overview of Lacuna. Scholarly records from OpenReview, OpenAlex, DBLP, and arXiv flow through the Lacuna pipeline\ninto a linked research map of research papers, concept elements, research directions, author profiles, and research proposals. The\nmap is evaluated in three settings: problem formulation with fixed-route replay and source audit, literature review with LitSearch,\nMulti-XScience-CS/ML, and ScholarQA-CS-ML, and deep research with ReportBench-ML citation overlap and RACE; results are\nreported in Sections 5.1–5.3.",
+      "accessibility_alt": "Overview of the Lacuna build-map-evaluate flow",
+      "caption_origin": "source_pdf",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_c2751428ac694342bb2092aea1f39bc8"
+    },
+    {
+      "artifact_id": "art_1c04940b07404e02a711612d5b07b20e",
+      "title": "Figure 4 · Lacuna: A Research Map for Machine Learning",
+      "kind": "figure",
+      "page": 3,
+      "caption": "Figure 2. Live scale of the primary generated layers in the Lacuna research map. Paper summaries form the source layer; extracted\nconcept elements are embedded and clustered into research directions; research proposals are generated from directions and supporting\npapers. Right-side labels report live cardinalities: 733,795 paper pages, 15,259,720 concept elements, 27,017 direction pages, and 38,000\nproposal pages.",
+      "accessibility_alt": "Scale of the map's generated layers when the paper was written",
+      "caption_origin": "source_pdf",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_1c04940b07404e02a711612d5b07b20e"
+    },
+    {
+      "artifact_id": "art_2e2f41886efa4a32abb2bb766bf82cf8",
+      "title": "Figure 3 · Lacuna: A Research Map for Machine Learning",
+      "kind": "figure",
+      "page": 3,
+      "caption": "Extracted figure from page 3 of Lacuna: A Research Map for Machine Learning",
+      "accessibility_alt": "Extracted figure from page 3 of Lacuna: A Research Map for Machine Learning",
+      "caption_origin": "extracted",
+      "url": "https://lacuna.tiptreesystems.com/figures/art_2e2f41886efa4a32abb2bb766bf82cf8"
+    }
+  ],
+  "figures_truncated": true,
+  "figures_total": 10,
+  "benchmarks": [
+    {
+      "id": "bmk_5f6f395a45acc1aa",
+      "slug": "litsearch",
+      "name": "LitSearch",
+      "url": "https://lacuna.tiptreesystems.com/benchmark/litsearch",
+      "paper_count": 7,
+      "this_paper": [
+        {
+          "method": "Lacuna default strict",
+          "metric": "Recall@10 (R@10)",
+          "value": "0.538",
+          "numeric_value": 0.538,
+          "unit": null,
+          "split": null,
+          "regime": null,
+          "role": "proposed"
+        },
+        {
+          "method": "OpenScholar v3",
+          "metric": "Recall@10 (R@10)",
+          "value": "0.424",
+          "numeric_value": 0.424,
+          "unit": null,
+          "split": null,
+          "regime": null,
+          "role": "baseline"
+        }
+      ],
+      "corpus_best": {
+        "id": "art_8b2f3a69915130cd3360673609b785b6",
+        "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning",
+        "type": "paper",
+        "unit": null,
+        "year": 2026,
+        "split": null,
+        "title": "Lacuna: A Research Map for Machine Learning Problem Formulation",
+        "value": "0.538",
+        "method": "Lacuna default strict",
+        "metric": "Recall@10 (R@10)",
+        "regime": null,
+        "paper_id": "art_8b2f3a69915130cd3360673609b785b6",
+        "metric_key": "recall_at_10",
+        "numeric_value": 0.538,
+        "published_date": "2026-01-01",
+        "higher_is_better": true
+      },
+      "top_papers": [
+        {
+          "id": "art_8b2f3a69915130cd3360673609b785b6",
+          "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning",
+          "type": "paper",
+          "unit": null,
+          "year": 2026,
+          "split": null,
+          "title": "Lacuna: A Research Map for Machine Learning Problem Formulation",
+          "value": "0.538",
+          "method": "Lacuna default strict",
+          "metric": "Recall@10 (R@10)",
+          "regime": null,
+          "paper_id": "art_8b2f3a69915130cd3360673609b785b6",
+          "metric_key": "recall_at_10",
+          "numeric_value": 0.538,
+          "published_date": "2026-01-01",
+          "higher_is_better": true
+        }
+      ],
+      "introducing_paper": {
+        "url": "https://lacuna.tiptreesystems.com/work/litsearch-a-retrieval-benchmark-for-scientific-literature",
+        "year": 2024,
+        "title": "LitSearch: A Retrieval Benchmark for Scientific Literature Search",
+        "work_id": "wrk_9a95b93f02b3e14f3d9482f268c9eb4e",
+        "paper_id": "art_3886f329d09772c05ffa2de2c12f3d4f"
+      },
+      "resources": [
+        {
+          "url": "https://lacuna.tiptreesystems.com/resource/princeton-nlp-litsearch/art_5e0c3370772845f9872c96c9a66065fc",
+          "kind": "codebase",
+          "title": "princeton-nlp/LitSearch",
+          "provider": "github",
+          "resource_id": "art_5e0c3370772845f9872c96c9a66065fc",
+          "external_url": "https://github.com/princeton-nlp/LitSearch",
+          "provider_key": "princeton-nlp/litsearch"
+        }
+      ]
+    }
+  ],
+  "presentation_artifact_id": "art_8b2f3a69915130cd3360673609b785b6",
+  "version_count": 2,
+  "versions": [
+    {
+      "membership_id": "pam_b4910972fe25a8d9aaa7de163412c724",
+      "artifact_id": "art_8b2f3a69915130cd3360673609b785b6",
+      "title": "Lacuna: A Research Map for Machine Learning Problem Formulation",
+      "descriptor": "paper",
+      "source_url": "https://openreview.net/forum?id=XcxVpNL0Pk",
+      "source_label": "OpenReview",
+      "published_at": null,
+      "year": 2026,
+      "venue": "AI4Research @ ICML",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": true,
+      "representation_artifact_ids": [
+        "art_8b2f3a69915130cd3360673609b785b6",
+        "art_8b1f8d3a7201411f84461992ad8d3d5e"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning"
+    },
+    {
+      "membership_id": "pam_6402302ad9b095da5da51d892f4fd6b6",
+      "artifact_id": "art_ebfd502fc5c83ce656b3eaca582e660c",
+      "title": "Lacuna: A Research Map for Machine Learning",
+      "descriptor": "paper",
+      "source_url": "https://arxiv.org/abs/2606.26246v1",
+      "source_label": "arXiv",
+      "published_at": null,
+      "year": 2026,
+      "venue": "arXiv",
+      "submission_venue": "",
+      "binding_level": "work",
+      "stream_id": null,
+      "stream_type": null,
+      "revision_id": null,
+      "revision_label": null,
+      "revision_number": null,
+      "is_presentation": false,
+      "representation_artifact_ids": [
+        "art_ebfd502fc5c83ce656b3eaca582e660c",
+        "art_087acaccbf379c323205be85a8e54fc2"
+      ],
+      "url": "https://lacuna.tiptreesystems.com/work/lacuna-a-research-map-for-machine-learning/version/art_ebfd502fc5c83ce656b3eaca582e660c"
+    }
+  ],
+  "artifact_id": "art_8b2f3a69915130cd3360673609b785b6"
+}

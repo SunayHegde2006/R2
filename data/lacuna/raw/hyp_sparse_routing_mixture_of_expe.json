@@ -1,0 +1,112 @@
+{
+  "query": "sparse routing mixture of experts load balancing stability",
+  "type_filter": "hypothesis",
+  "total_results": 43,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "1b55ae8b368df195",
+      "score": 178.00824,
+      "title": "Certified Bias Controllers for Mixture-of-Experts Load Balancing",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/certified-bias-controllers-for-mixture-of-experts-load-balancing-1b55ae8b368df195"
+    },
+    {
+      "type": "hypothesis",
+      "id": "d74c0ae56594e2c5",
+      "score": 163.87683,
+      "title": "Load Balancing as a Noise Channel in Self-Training Mixture-of-Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/load-balancing-as-a-noise-channel-in-self-training-mixture-of-experts-d74c0ae56594e2c5"
+    },
+    {
+      "type": "hypothesis",
+      "id": "92db68b286d94c12",
+      "score": 137.48143,
+      "title": "Link-Priced Expert Balancing for Mixture-of-Experts Training over Constrained Interconnects",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/link-priced-expert-balancing-for-mixture-of-experts-training-over-constrained-92db68b286d94c12"
+    },
+    {
+      "type": "hypothesis",
+      "id": "bf32cc072acc1794",
+      "score": 136.87497,
+      "title": "Expert Routing as a Topic Model: Finding Anchor Experts in Pretrained Mixtures of Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/expert-routing-as-a-topic-model-finding-anchor-experts-in-pretrained-mixtures-of-bf32cc072acc1794"
+    },
+    {
+      "type": "hypothesis",
+      "id": "00c1522ccbc9e6ff",
+      "score": 135.98071,
+      "title": "Crowding by Similarity: Routing Mixture-of-Experts Models by Effective Expert Diversity",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/crowding-by-similarity-routing-mixture-of-experts-models-by-effective-expert-00c1522ccbc9e6ff"
+    },
+    {
+      "type": "hypothesis",
+      "id": "38aa8d6b928f9728",
+      "score": 135.14388,
+      "title": "Auditable Routing for Mixtures of Concept Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/auditable-routing-for-mixtures-of-concept-experts-38aa8d6b928f9728"
+    },
+    {
+      "type": "hypothesis",
+      "id": "73b87913d3d356c0",
+      "score": 128.99889,
+      "title": "Routing on Differences: Difference-Subspace Routers for Mixture-of-Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/routing-on-differences-difference-subspace-routers-for-mixture-of-experts-73b87913d3d356c0"
+    },
+    {
+      "type": "hypothesis",
+      "id": "0539be29bf6628e6",
+      "score": 127.96486,
+      "title": "Equal Drop Rates, Not Equal Loads: Outage-Aware Balancing for Mixture-of-Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/equal-drop-rates-not-equal-loads-outage-aware-balancing-for-mixture-of-experts-0539be29bf6628e6"
+    },
+    {
+      "type": "hypothesis",
+      "id": "71210eddf4d4470b",
+      "score": 126.71412,
+      "title": "Routing Uncertainty That Spans Tokens: Correlated Variational Routing for Mixture-of-Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/routing-uncertainty-that-spans-tokens-correlated-variational-routing-for-mixture-71210eddf4d4470b"
+    },
+    {
+      "type": "hypothesis",
+      "id": "c074b942a790e677",
+      "score": 126.36013,
+      "title": "Price-Shifted Routing: A Consistent Decode Rule for Balanced Mixture-of-Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/price-shifted-routing-a-consistent-decode-rule-for-balanced-mixture-of-experts-c074b942a790e677"
+    },
+    {
+      "type": "hypothesis",
+      "id": "3c62af0deff75767",
+      "score": 125.17214,
+      "title": "Style-Blind Routing for Mixture-of-Experts Domain Generalization",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/style-blind-routing-for-mixture-of-experts-domain-generalization-3c62af0deff75767"
+    },
+    {
+      "type": "hypothesis",
+      "id": "c886193a6586be48",
+      "score": 124.54233,
+      "title": "Blind-Spot Routing for Self-Supervised Mixture of Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/blind-spot-routing-for-self-supervised-mixture-of-experts-c886193a6586be48"
+    },
+    {
+      "type": "hypothesis",
+      "id": "043dd80601729a4c",
+      "score": 124.54233,
+      "title": "Unambiguous Routing: Measurement-Theoretic Gates for Mixture-of-Experts",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/unambiguous-routing-measurement-theoretic-gates-for-mixture-of-experts-043dd80601729a4c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "c7202100f80e04b8",
+      "score": 120.69242,
+      "title": "Style-Invariant Routing: Making Vision Mixture-of-Experts Route by Shape",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/style-invariant-routing-making-vision-mixture-of-experts-route-by-shape-c7202100f80e04b8"
+    },
+    {
+      "type": "hypothesis",
+      "id": "78590cf73b707fb3",
+      "score": 120.2216,
+      "title": "Flip-Consistent Experts: Making Adversarial Routing Changes Harmless in Mixture-of-Experts Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/flip-consistent-experts-making-adversarial-routing-changes-harmless-in-mixture-78590cf73b707fb3"
+    }
+  ]
+}

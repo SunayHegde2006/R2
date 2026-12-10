@@ -1,0 +1,113 @@
+{
+  "query": "state space models selective sequences",
+  "type_filter": "hypothesis",
+  "total_results": 4051,
+  "results": [
+    {
+      "type": "hypothesis",
+      "id": "ce6749b538d8ae97",
+      "score": 98.164856,
+      "title": "Scanning Along the Blur: State-Space Deblurring with Trajectory-Ordered Sequences",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/scanning-along-the-blur-state-space-deblurring-with-trajectory-ordered-sequences-ce6749b538d8ae97"
+    },
+    {
+      "type": "hypothesis",
+      "id": "fa26824f7e7f7dd2",
+      "score": 96.43115,
+      "title": "Event-Clocked Diagonal State-Space Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/event-clocked-diagonal-state-space-models-fa26824f7e7f7dd2"
+    },
+    {
+      "type": "hypothesis",
+      "id": "76355a071d43cd5d",
+      "score": 94.37308,
+      "title": "Covering Sequences by Selective Cycle Joining",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/covering-sequences-by-selective-cycle-joining-76355a071d43cd5d"
+    },
+    {
+      "type": "hypothesis",
+      "id": "113c66c30d1f71e1",
+      "score": 91.146675,
+      "title": "Decay-Aware State Quantization for Recurrent Sequence Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/decay-aware-state-quantization-for-recurrent-sequence-models-113c66c30d1f71e1"
+    },
+    {
+      "type": "hypothesis",
+      "id": "648e10473199e762",
+      "score": 89.158646,
+      "title": "Segment-Routed Experts for Vision State Space Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/segment-routed-experts-for-vision-state-space-models-648e10473199e762"
+    },
+    {
+      "type": "hypothesis",
+      "id": "bb5fe1c62220e53d",
+      "score": 88.545105,
+      "title": "Event-Clocked State-Space Models for Action Segmentation",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/event-clocked-state-space-models-for-action-segmentation-bb5fe1c62220e53d"
+    },
+    {
+      "type": "hypothesis",
+      "id": "e08724d87f644af2",
+      "score": 84.48857,
+      "title": "Edge-Gated Non-Backtracking State-Space Models for Graphs",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/edge-gated-non-backtracking-state-space-models-for-graphs-e08724d87f644af2"
+    },
+    {
+      "type": "hypothesis",
+      "id": "5d242fdbbdc8596d",
+      "score": 82.81126,
+      "title": "Surprise-Gated State Writes: Stopping Field Hazards from Poisoning Vision State Space Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/surprise-gated-state-writes-stopping-field-hazards-from-poisoning-vision-state-5d242fdbbdc8596d"
+    },
+    {
+      "type": "hypothesis",
+      "id": "63038ff46cd2d77e",
+      "score": 82.81106,
+      "title": "Degenerate Scan Sets: Lesion-Tolerant Vision State-Space Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/degenerate-scan-sets-lesion-tolerant-vision-state-space-models-63038ff46cd2d77e"
+    },
+    {
+      "type": "hypothesis",
+      "id": "5234b29e6e3a1241",
+      "score": 82.688866,
+      "title": "Folding Symbols as a Memory Lever for Fixed-State Sequence Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/folding-symbols-as-a-memory-lever-for-fixed-state-sequence-models-5234b29e6e3a1241"
+    },
+    {
+      "type": "hypothesis",
+      "id": "8dba4ea27eb1607c",
+      "score": 82.483444,
+      "title": "Direction-Split Optimizer State for Weight-Tied Bidirectional Sequence Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/direction-split-optimizer-state-for-weight-tied-bidirectional-sequence-models-8dba4ea27eb1607c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "98a185ed25cb6517",
+      "score": 82.362366,
+      "title": "Phylo-Mamba: Tree-Space State-Space Models for Microbiome Trajectories That Travel Across Borders",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/phylo-mamba-tree-space-state-space-models-for-microbiome-trajectories-that-98a185ed25cb6517"
+    },
+    {
+      "type": "hypothesis",
+      "id": "9764bf1512fdbc99",
+      "score": 82.26909,
+      "title": "Pruning State-Space Models for the Gaps They Will Actually See",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/pruning-state-space-models-for-the-gaps-they-will-actually-see-9764bf1512fdbc99"
+    },
+    {
+      "type": "hypothesis",
+      "id": "31380231b272427f",
+      "score": 80.75735,
+      "title": "Innovation-Gated State Space Models for Low-Pilot Channel Tracking",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/innovation-gated-state-space-models-for-low-pilot-channel-tracking-31380231b272427f"
+    },
+    {
+      "type": "hypothesis",
+      "id": "82b0fdbb2ce33c8b",
+      "score": 80.480064,
+      "title": "Grokking on a Frequency Clock: Delayed Generalization in State Space Models",
+      "url": "https://lacuna.tiptreesystems.com/hypothesis/grokking-on-a-frequency-clock-delayed-generalization-in-state-space-models-82b0fdbb2ce33c8b"
+    }
+  ],
+  "partial_match": true
+}
