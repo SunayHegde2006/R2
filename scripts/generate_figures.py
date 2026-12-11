@@ -185,15 +185,15 @@ def fig1(d):
         "Controller $u_t$:  sign / $\\varphi$ / certified\n"
         r"($\hat{w}$ residual EMA  ·  $\hat{\alpha}$ FD probes)", fs=7.6)
     box(a1, 0.28, 0.160, 0.44, 0.100, r"$b \leftarrow b - \eta\, u_t$   (slice-projected)")
-    box(a1, 0.015, 0.335, 0.215, 0.155,
+    box(a1, 0.015, 0.160, 0.215, 0.100,
         r"Dense $\ell(b)$ on all 20k" "\n" r"$\rightarrow$ imbalance, CV, entropy", fs=7.6)
     arrow(a1, (0.50, 0.855), (0.50, 0.802))
     arrow(a1, (0.50, 0.700), (0.50, 0.652))
     arrow(a1, (0.50, 0.545), (0.50, 0.492))
     arrow(a1, (0.50, 0.335), (0.50, 0.262))
-    arrow(a1, (0.28, 0.210), (0.125, 0.333))
+    arrow(a1, (0.278, 0.210), (0.232, 0.210))
     arrow(a1, (0.725, 0.210), (0.725, 0.593),
-          connectionstyle="arc3,rad=-0.30")
+          connectionstyle="arc3,rad=0.30")
     a1.text(0.905, 0.40, "next\nstep", fontsize=7.5, ha="center", va="center", color="#33475b")
 
     # ---- panel B: Layer B MoE dataflow
@@ -215,6 +215,7 @@ def fig1(d):
     arrow(a2, (0.660, 0.530), (0.582, 0.402))
     arrow(a2, (0.582, 0.320), (0.653, 0.300))
     arrow(a2, (0.510, 0.602), (0.510, 0.798))
+    arrow(a2, (0.565, 0.798), (0.565, 0.602), linestyle="--")
 
     fig.subplots_adjust(left=0.01, right=0.99, top=0.90, bottom=0.06, wspace=0.02)
     fig.text(0.5, 0.015,
@@ -368,9 +369,11 @@ def fig4(d):
     bm, em, ratios = [], [], []
     for c in cert_conds:
         rs = by_seed(sim, c)
-        b, _ = mean_sd([r["certified_bound"] for r in rs])
-        e, _ = mean_sd([r["final_err_inf"] for r in rs])
-        bm.append(b); em.append(e); ratios.append(b / e)
+        bounds = [r["certified_bound"] for r in rs]
+        errs = [r["final_err_inf"] for r in rs]
+        b, _ = mean_sd(bounds); e, _ = mean_sd(errs)
+        bm.append(b); em.append(e)
+        ratios.append(sum(bb / ee for bb, ee in zip(bounds, errs)) / len(errs))
     xpos = np.arange(len(cert_conds))
     w = 0.36
     a2.bar(xpos - w / 2, bm, width=w, color="#1d3557", label="certified bound ŵ/α̂")

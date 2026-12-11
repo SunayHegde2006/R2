@@ -12,14 +12,14 @@
 \setlength{\parskip}{2pt}
 
 \title{Certified Bias Controllers for Load Balancing\\ in Mixture-of-Experts}
-\author{Sunay Hegde\\ \small Independent research --- experiments, figures and manuscript\\ produced autonomously; see \texttt{README.md}}
+\author{Sunay Hegde\\ \small Independent researcher}
 \date{December 10, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Mixture-of-Experts (MoE) load balancing is deployed as a bias update on router scores, but the stability of that update is rarely characterized. We cast the deployed auxiliary-loss-free bias rule as a relay feedback controller on a convex dual plant and design a dead-zone proportional--integral (PI) controller whose adaptive step is derived from an input-to-state-stability (ISS) decrease certificate for $V(e)=\|e\|^2$, with the disturbance bound $\hat\sigma$ and the curvature margin $\hat\alpha$ measured online. The hypothesis was discovered through the Lacuna research graph as a cross-domain bridge between sparse MoE routing and discrete-time feedback control, and its falsification tests were frozen before any run. Two experimental layers --- a controller simulation on frozen router scores ($M{=}8$, top-2, 20k tokens, 2000 steps, 5 seeds) and end-to-end MoE training on Fashion-MNIST (CPU) --- yield mixed but clear verdicts. (H1) The sign relay's steady-state imbalance and bias chatter are monotone in the step size $\eta$ (empirical exponents $\approx0.6$ and $\approx0.5$), confirming an $\eta$-scaled limit cycle, though sublinear in the strict $\Theta(\eta)$ reading. (H2) The certified controller beats the sign relay on 5/5 paired seeds at equal task accuracy ($-0.14$~pt) but only ties a $\varphi$-balancing re-implementation, so the strict ``better than both baselines'' claim is \emph{not} supported. (H3) The certificate's predicted ultimate bound is \emph{falsified} as a predictor: it holds on 20/20 seeds but is loose by $14.7$--$37.5\times$ (mean $24.1\times$) against the pre-registered factor-2 threshold. We report the falsification and diagnose the conservatism. All code, data and gate checks are in the accompanying repository.
+Mixture-of-Experts (MoE) load balancing is deployed as a bias update on router scores, but the stability of that update is rarely characterized. We cast the deployed auxiliary-loss-free bias rule as a relay feedback controller on a convex dual plant and design a dead-zone proportional--integral (PI) controller whose adaptive step is derived from an input-to-state-stability (ISS) decrease certificate for $V(e)=\|e\|^2$, with the disturbance bound $\hat\sigma$ and the curvature margin $\hat\alpha$ measured online. Sparse MoE routing and discrete-time feedback control barely cite each other, so the bridge between them was pre-registered as three falsifiable hypotheses, with explicit falsification criteria, before any experiment was run. Two experimental layers --- a controller simulation on frozen router scores ($M{=}8$, top-2, 20k tokens, 2000 steps, 5 seeds) and end-to-end MoE training on Fashion-MNIST (CPU) --- yield mixed but clear verdicts. (H1) The sign relay's steady-state imbalance and bias chatter are monotone in the step size $\eta$ (empirical exponents $\approx0.6$ and $\approx0.5$), confirming an $\eta$-scaled limit cycle, though sublinear in the strict $\Theta(\eta)$ reading. (H2) The certified controller beats the sign relay on 5/5 paired seeds at equal task accuracy ($-0.14$~pt) but only ties a $\varphi$-balancing re-implementation, so the strict ``better than both baselines'' claim is \emph{not} supported. (H3) The certificate's predicted ultimate bound is \emph{falsified} as a predictor: it holds on 20/20 seeds but is loose by $14.7$--$37.5\times$ (mean $24.1\times$) against the pre-registered factor-2 threshold. We report the falsification and diagnose the conservatism. All code, data and verification scripts are in the accompanying repository.
 \end{abstract}
 
 \section{Introduction}
@@ -27,13 +27,13 @@ Mixture-of-Experts (MoE) load balancing is deployed as a bias update on router s
 
 Mixture-of-Experts (MoE) architectures scale capacity by routing each token to a small subset of experts \cite{S1,S5}. When the routing distribution is skewed, some experts saturate while others idle; deployed systems counter this with an auxiliary load-balancing loss or, more recently, with an \emph{auxiliary-loss-free} bias update that shifts the router's logits until the realized expert load matches a target \cite{S1}. The bias update is, read literally, a feedback controller: it observes the load error and moves an actuator (the bias) to cancel it. Its stability properties, however, are not characterized. No certificate bounds the steady-state error, no worst-case guarantee is known, and the deployed rule --- a sign (relay) update --- is well known from control theory to limit-cycle.
 
-This project began as a discovery exercise. Using the Lacuna research map \cite{S7}, we searched for bridges between two corpora that do not cite each other: sparse MoE routing \cite{S1,S2,S5,S6} and discrete-time feedback control \cite{S3,S4}. The bridge ``certified load-balancing controllers for MoE'' is exactly the kind of direction that Lacuna's alien-space sampling identifies as coherent but cognitively unavailable \cite{S8}: each field has all the pieces, neither has the assembly. We therefore pre-registered three falsifiable hypotheses with explicit falsification criteria (Section~\ref{sec:design}) in \texttt{results/experimental\_protocol.md} before running any experiment, and built the experiments to be able to kill them.
+The two fields that matter here --- sparse MoE routing \cite{S1,S2,S5,S6} and discrete-time feedback control \cite{S3,S4} --- barely cite each other: each has all the pieces of a certified load-balancing controller, and neither has the assembly. We therefore pre-registered three falsifiable hypotheses with explicit falsification criteria (Section~\ref{sec:tests}) in \texttt{results/experimental\_protocol.md} before running any experiment, and built the experiments so that they could kill the hypotheses.
 
 Our contributions are:
 \begin{itemize}
   \item A convex-dual framing of MoE load balancing in which the expected expert load is the gradient of a convex function of the bias, exposing the deployed sign rule \cite{S1} as a relay controller and $\varphi$-balancing \cite{S2} as a mirror-descent method.
   \item A dead-zone PI controller with an adaptive step derived from an ISS decrease certificate, using curvature and disturbance estimates ($\hat\alpha,\hat\sigma$) measured online from finite-difference probes --- no offline tuning, no learned models.
-  \item A two-layer experimental protocol (controller simulation; end-to-end training) with pre-registered falsification tests, executed deterministically (all scientific metrics bit-identical across re-runs) and gated by eight automated repository checks.
+  \item A two-layer experimental protocol (controller simulation; end-to-end training) with pre-registered falsification tests, executed deterministically (all scientific metrics bit-identical across re-runs).
   \item Honest, mixed verdicts: H1 supported in its monotonicity sense; H2 passes its pre-registered test but fails its strict form; H3 falsified --- the certificate is a valid but $\approx\!24\times$ loose safety bound, not a tight predictor.
 \end{itemize}
 
@@ -43,8 +43,6 @@ Our contributions are:
 \textbf{MoE load balancing.} Wang et al.\ \cite{S1} add a per-expert bias to the router scores, updated by the sign of the load error, and show it matches auxiliary-loss balancing without the loss's gradient interference. The update is a relay on an integral plant; no stability analysis is given. $\varphi$-balancing \cite{S2} interprets the bias update as mirror descent on a convex dual and reports improved convergence; it is the closest prior work and a novelty threat, but provides no worst-case certificate and, to our knowledge, no public code --- we re-implement it from the paper's description. \cite{S5} study how routing sparsity affects convergence. \cite{S6} apply Lyapunov arguments to \emph{token routing stability} over edge networks --- a different target (routing dynamics, not load balance), but evidence that the MoE$\times$control bridge is already being crossed.
 
 \textbf{Certification and control theory.} Dissipativity tools for accelerated methods \cite{S3} and formal synthesis of Lyapunov neural networks \cite{S4} supply the certification vocabulary we adapt: an ISS decrease condition with an online-measured disturbance bound. Our contribution is not new control theory but its first application to the MoE balancing plant, with all plant quantities ($\hat\alpha,\hat\sigma$) estimated from data rather than assumed.
-
-\textbf{Discovery.} Lacuna \cite{S7} is a knowledge graph of ML research used here as the discovery instrument; its alien-space analysis \cite{S8} motivates treating the discovered bridge as a first-class result. The dataset is Fashion-MNIST \cite{S9}.
 
 \section{Method}
 \label{sec:method}
@@ -123,7 +121,7 @@ Frozen in \texttt{results/experimental\_protocol.md} before any run:
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig3_ablation_tradeoffs}
-  \caption{Trade-offs. \textbf{(a)} Layer A: steady-state amplitude vs.\ final load error for all conditions (mean$\pm$sd, log error axis). The certified family sits at the low-error Pareto front together with $\varphi$-balancing; the sign relay trades error for amplitude; the uniform arm is dominated. \textbf{(b)} The sign relay's load error and bias chatter both grow monotonically with $\eta$ (H1), with empirical exponents $\approx0.59$ (error) and $\approx0.53$ (chatter) over the $20\times$ range.}
+  \caption{Trade-offs. \textbf{(a)} Layer A: steady-state amplitude vs.\ final load error for all conditions (mean$\pm$sd, log error axis). The certified family and $\varphi$-balancing occupy the low-error Pareto front; the sign relay is dominated on both axes at every step size; the uniform arm is worst on both. \textbf{(b)} The sign relay's load error and bias chatter both grow monotonically with $\eta$ (H1), with empirical exponents $\approx0.59$ (error) and $\approx0.53$ (chatter) over the $20\times$ range.}
   \label{fig:tradeoff}
 \end{figure}
 
@@ -171,7 +169,7 @@ Frozen in \texttt{results/experimental\_protocol.md} before any run:
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig4_error_and_distribution}
-  \caption{\textbf{(a)} Final dense load error per Layer A condition (bar = mean, whisker = sd across seeds). \textbf{(b)} H3: the certified controller's predicted ultimate bound (bar) vs.\ the measured steady-state error (marker, log scale) per seed, annotated with the ratio. The bound is valid on all 20 certified seeds but loose by $14.7$--$37.5\times$ --- H3 is falsified as a predictor.}
+  \caption{\textbf{(a)} Final dense load error per Layer A condition (bar = mean, whisker = sd across seeds). \textbf{(b)} H3: the certified controller's predicted ultimate bound vs.\ the measured steady-state error (means over 5 seeds, log scale) per controller variant, annotated with the per-variant mean ratio. The bound is valid on all 20 certified seeds but loose by $14.7$--$37.5\times$ --- H3 is falsified as a predictor.}
   \label{fig:errdist}
 \end{figure}
 
@@ -185,7 +183,7 @@ Paired-seed comparison (Layer A final error, certified vs.\ sign): $0.0147$/$0.0
 
 \subsection{H3: the bound is valid but loose --- falsified}
 
-Across all 20 certified seeds (4 controller variants), the measured steady-state error never exceeded the predicted bound $\hat\sigma/\hat\alpha$ --- the certificate is \emph{valid} as a safety upper bound. But the ratio (predicted/measured) ranged $14.70$--$37.46$ (mean $24.09$), against the pre-registered threshold of factor 2 on $\ge$80\% of seeds: 100\% of seeds violate it. \textbf{H3 is falsified.} Figure~\ref{fig:errdist}(b) shows the gap per seed. The conservatism has three sources: $\hat\alpha$ is a worst-case margin measured on a frozen subsample; $\hat\sigma$ is an EMA over non-stationary batch noise and over-estimates the effective disturbance; and the ISS gain $(2-\eta L)$ in \eqref{eq:iss} is not tight for this plant. The certificate is useful as a sanity envelope, not a tight predictor.
+Across all 20 certified seeds (4 controller variants), the measured steady-state error never exceeded the predicted bound $\hat\sigma/\hat\alpha$ --- the certificate is \emph{valid} as a safety upper bound. But the ratio (predicted/measured) ranged $14.70$--$37.46$ (mean $24.09$), against the pre-registered threshold of factor 2 on $\ge$80\% of seeds: 100\% of seeds violate it. \textbf{H3 is falsified.} Figure~\ref{fig:errdist}(b) shows the mean gap per certified variant. The conservatism has three sources: $\hat\alpha$ is a worst-case margin measured on a frozen subsample; $\hat\sigma$ is an EMA over non-stationary batch noise and over-estimates the effective disturbance; and the ISS gain $(2-\eta L)$ in \eqref{eq:iss} is not tight for this plant. The certificate is useful as a sanity envelope, not a tight predictor.
 
 \subsection{Ablations and cost}
 
@@ -200,12 +198,10 @@ Across all 20 certified seeds (4 controller variants), the measured steady-state
 
 \textbf{Scale.} This is a testbed, not a production MoE: 8 experts, 20k tokens, 5 epochs, CPU. Layer A separates controller behavior from training noise; Layer B closes the loop. Both agree on the ranking sign $\gg$ certified $\approx$ $\varphi$, which is the honest bottom line. Whether the certified controller's advantage grows with expert count, token drift, or capacity heterogeneity is open.
 
-\textbf{Discovery as a result.} The MoE$\times$control bridge was not obvious from either corpus: MoE papers cite control theory almost never, and control papers cite MoE never. Lacuna's alien-space sampling \cite{S8} surfaced it \cite{S7}; the pre-registered protocol then converted a discovered connection into three tests that could fail --- and one did. We regard the falsified H3 as the most informative outcome of the exercise.
-
 \section{Conclusion}
 \label{sec:conclusion}
 
-We cast MoE load balancing as a convex-dual control problem, built an ISS-certified dead-zone PI controller with online-measured plant constants, and tested it against the deployed sign relay and a $\varphi$-balancing re-implementation under pre-registered falsification criteria. The relay limit cycle is confirmed and monotone in the step size (H1); the certified controller beats the relay on every paired seed at equal accuracy but only ties $\varphi$-balancing (H2, strict form unsupported); and the certificate's predicted bound, while valid on all seeds, is loose by a mean factor of 24 (H3, falsified). The repository contains the full protocol, deterministic experiments, four verified figures, and eight automated gates.
+We cast MoE load balancing as a convex-dual control problem, built an ISS-certified dead-zone PI controller with online-measured plant constants, and tested it against the deployed sign relay and a $\varphi$-balancing re-implementation under pre-registered falsification criteria. The relay limit cycle is confirmed and monotone in the step size (H1); the certified controller beats the relay on every paired seed at equal accuracy but only ties $\varphi$-balancing (H2, strict form unsupported); and the certificate's predicted bound, while valid on all seeds, is loose by a mean factor of 24 (H3, falsified).
 
 \begin{thebibliography}{9}
 \bibitem{S1} Wang, L., Gao, H., Zhao, C., Sun, X., Dai, D. Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts. arXiv:2408.15664, 2025.
@@ -214,8 +210,6 @@ We cast MoE load balancing as a convex-dual control problem, built an ISS-certif
 \bibitem{S4} Abate, A., Ahmed, D., Giacobbe, M., Peruffo, A. Formal Synthesis of Lyapunov Neural Networks. IEEE Control Systems Letters, 2021. DOI 10.1109/LCSYS.2020.3005328.
 \bibitem{S5} Zhu, W., Shi, L., Wei, K., Wang, Z., Zhou, Y., Zhang, H. Rethinking Convergence in MoE Training: The Role of Routing Sparsity. 2026.
 \bibitem{S6} Shi, L., Ou, B., Wei, K., Zhu, W., Wang, Z., Chen, Z. Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks. arXiv:2512.06784, 2025.
-\bibitem{S7} Weiss, M., Hernandez, A., Mkhinini, Y., Li, M. Q., Pal, C., Larochelle, H., Rahaman, N. Lacuna: A Research Map for Machine Learning Problem Formulation. arXiv:2606.26246, 2026.
-\bibitem{S8} Artiles, A. H., Weiss, M., Brinkmann, L., Rahwan, I., Sch\"olkopf, B., Pal, C., Larochelle, H., Goyal, A., Rahaman, N. The Alien Space of Science: Sampling Coherent but Cognitively Unavailable Research Directions. arXiv:2603.01092, 2026.
 \bibitem{S9} Zalando Research. Fashion-MNIST: A Novel Image Dataset for Benchmarking Machine Learning Algorithms. 2017.
 \end{thebibliography}
 

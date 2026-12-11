@@ -24,7 +24,7 @@ PY=".venv/Scripts/python.exe"
 pdflatex -interaction=nonstopmode -output-directory=paper paper/main.tex
 pdflatex -interaction=nonstopmode -output-directory=paper paper/main.tex
 
-# 4) Gates: run all eight automated checks
-for g in G1 G2 G3 G4 G5 G6 G7 G8; do
+# 4) Gates: run all nine automated checks
+for g in G1 G2 G3 G4 G5 G6 G7 G8 G9; do
   "$PY" scripts/verify.py "$g"
 done

@@ -6,8 +6,8 @@
    "texts": 18,
    "overlaps": 0,
    "clipped": 0,
-   "pdf_bytes": 40025,
-   "png_bytes": 182406
+   "pdf_bytes": 40089,
+   "png_bytes": 181378
   },
   "fig2_training_dynamics": {
    "texts": 32,
@@ -27,8 +27,8 @@
    "texts": 32,
    "overlaps": 0,
    "clipped": 0,
-   "pdf_bytes": 25034,
-   "png_bytes": 88446
+   "pdf_bytes": 25472,
+   "png_bytes": 88505
   }
  },
  "method": "matplotlib window extents at fig.dpi=100; overlap = extents intersecting >2px in both dims; clipped = text/axes extent outside figure canvas (0.5px tolerance)"

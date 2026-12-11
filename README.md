@@ -3,7 +3,7 @@
 Autonomous cross-domain research mission (R2): discover a hypothesis through the
 Lacuna research graph, pre-register falsification tests, run deterministic
 multi-seed experiments, generate pure-code figures, write and compile a LaTeX
-paper, and gate every artifact with eight automated checks.
+paper, and gate every artifact with nine automated checks.
 
 **Headline:** MoE load balancing cast as a convex-dual control problem; an
 ISS-certified dead-zone PI controller is tested against the deployed sign relay
@@ -29,12 +29,12 @@ strict form, one is falsified — all reported honestly.
 *Fig 3 — Amplitude vs error Pareto view (a) and the sign relay's monotone error/chatter growth with η (b, H1).*
 
 ![Load error and bound validity](paper/figures/fig4_error_and_distribution.png)
-*Fig 4 — Final load error per condition (a) and the certified bound vs measured error per seed (b, H3: valid but ~24× loose).*
+*Fig 4 — Final load error per condition (a) and the certified bound vs measured steady-state error per controller variant (b, H3: valid but ~24× loose).*
 
 ## Reproduce
 
 ```bash
-bash reproduce.sh        # ~4 min CPU: experiments -> figures -> paper -> all 8 gates
+bash reproduce.sh        # ~4 min CPU: experiments -> figures -> paper -> all 9 gates
 ```
 
 Manual steps:
@@ -44,7 +44,7 @@ python -m pip install -r requirements.txt
 python src/experiment.py              # 35 Layer-B + 50 Layer-A runs -> results/metrics.json
 python scripts/generate_figures.py   # 4 figures + layout audit
 pdflatex -interaction=nonstopmode -output-directory=paper paper/main.tex   # x2
-python scripts/verify.py G1          # ... through G8
+python scripts/verify.py G1          # ... through G9
 ```
 
 Fashion-MNIST downloads automatically via torchvision (cached in `data/fmnist/`,
@@ -84,7 +84,7 @@ Full tables, ablations and cost analysis: `paper/main.pdf` (Tables 1–2).
 ```
 src/experiment.py            # both experimental layers, deterministic seeds
 scripts/generate_figures.py  # 4 pure-code figures + programmatic layout audit
-scripts/verify.py            # the 8 gates (G1..G8)
+scripts/verify.py            # the 9 gates (G1..G9)
 results/experimental_protocol.md  # pre-registered hypotheses + falsification tests
 results/metrics.json         # all 85 run records + per-condition summaries
 results/metrics_run1.json    # first-run record; determinism diff vs metrics.json: latency_s only
@@ -107,6 +107,7 @@ GATES.md                     # gate definitions + evidence
 | G6 | 4 figures (pdf+png ≥10KB), audit clean | PASS |
 | G7 | main.pdf ≥40KB, log clean, all figures included | PASS |
 | G8 | README/requirements/CITATION/reproduce.sh, git repo committed & clean | PASS |
+| G9 | Manuscript: no AI-process tells; figures newer than generator | PASS |
 
 ## Provenance
 

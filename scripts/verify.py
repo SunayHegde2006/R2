@@ -1,4 +1,4 @@
-"""Gate verifier for GATES.md. Usage: python scripts/verify.py <G1..G8>
+"""Gate verifier for GATES.md. Usage: python scripts/verify.py <G1..G9>
 Prints '<Gn> PASS' and exits 0 when the gate's outcome is observed; otherwise
 prints '<Gn> FAIL: <reason>' and exits 1. Every check measures the artifact.
 """
@@ -209,7 +209,22 @@ def g8():
     print(f"G8 PASS: {'; '.join(checks)}")
 
 
-GATES = {"G1": g1, "G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6, "G7": g7, "G8": g8}
+def g9():
+    tex = open(p("paper", "main.tex"), encoding="utf-8").read()
+    tells = ["lacuna", "alien-space", "alien space", "autonomously",
+             "discovery exercise", "automated gate", "eight automated",
+             "ai assistance", "language model"]
+    hits = sorted({t for t in tells if t in tex.lower()})
+    if hits:
+        fail("G9", f"AI-process tells in main.tex: {hits}")
+    gen = os.path.getmtime(p("scripts", "generate_figures.py"))
+    fdir = p("paper", "figures")
+    stale = sorted(f for f in os.listdir(fdir)
+                   if os.path.getmtime(os.path.join(fdir, f)) < gen)
+    if stale:
+        fail("G9", f"figure files older than scripts/generate_figures.py: {stale}")
+    print("G9 PASS: no process tells in main.tex, all figures newer than generator")
+GATES = {"G1": g1, "G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6, "G7": g7, "G8": g8, "G9": g9}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in GATES:

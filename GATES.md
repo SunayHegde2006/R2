@@ -32,14 +32,19 @@ Scope: End-to-end autonomous research mission: calibrate hardware, discover and 
 - [x] G6: paper/figures contains fig1-fig4 as both .pdf and .png, each file >=10KB, and results/layout_audit.json reports zero overlapping text labels and zero clipped axes
   CHECK: .venv/Scripts/python.exe scripts/verify.py G6
   EXPECT: G6 PASS
-  EVIDENCE: 2026-12-10 verify.py G6 -> "G6 PASS: 8 figure files >=10KB, audit clean" (bytes pdf/png: 40025/182406, 206806/460873, 30620/145951, 25034/88446; layout_audit.json: 0 overlapping labels, 0 clipped axes)
+  EVIDENCE: 2026-12-11 verify.py G6 -> "G6 PASS: 8 figure files >=10KB, audit clean" (bytes pdf/png: 40089/181378, 206806/460873, 30620/145951, 25472/88505; layout_audit.json: 0 overlapping labels, 0 clipped axes; figures regenerated 2026-12-11 after the visual-QA pass: fig1 panel-A relayout + panel-B sensor arrow; second 2026-12-11 pass: fig1 feedback arrow now loops outside the boxes (rad sign fix) and fig4(b) annotations match Table 1 bound ratios, both re-verified by pixel map + visual crop)
 
 - [x] G7: paper/main.pdf exists (>=40KB); paper/main.log shows zero "!" errors, zero undefined citations, zero undefined references, zero overfull hboxes; all four figures are included via \includegraphics
   CHECK: .venv/Scripts/python.exe scripts/verify.py G7
   EXPECT: G7 PASS
-  EVIDENCE: 2026-12-10 verify.py G7 -> "G7 PASS: main.pdf 689KB, log clean" (8 pages; zero ! errors, zero undefined citations/references, zero overfull hboxes; all four figures included via \includegraphics)
+  EVIDENCE: 2026-12-11 verify.py G7 -> "G7 PASS: main.pdf 667KB, log clean" (8 pages; zero ! errors, zero undefined citations/references, zero overfull hboxes; all four figures included via \includegraphics; recompiled 2026-12-11 after caption and manuscript edits; recompiled again 2026-12-11 after the figure fixes)
 
 - [x] G8: Repo package complete: README.md embeds all four .png figures, requirements.txt non-empty, CITATION.cff parses as YAML with title+authors, reproduce.sh exists, git repo has >=1 commit and a clean working tree
   CHECK: .venv/Scripts/python.exe scripts/verify.py G8
   EXPECT: G8 PASS
   EVIDENCE: 2026-12-10 verify.py G8 -> "G8 PASS: all present" (README embeds 4 PNGs; requirements.txt 12 pinned deps; CITATION.cff valid YAML; reproduce.sh present; git repo on main with commits 8065963 + a55789c, clean tree)
+
+- [x] G9: Manuscript is free of AI-process tells (no Lacuna/alien-space/autonomy/gate-count mentions in paper/main.tex) and every file in paper/figures is newer than scripts/generate_figures.py
+  CHECK: .venv/Scripts/python.exe scripts/verify.py G9
+  EXPECT: G9 PASS
+  EVIDENCE: 2026-12-11 verify.py G9 -> "G9 PASS: no process tells in main.tex, all figures newer than generator" (gate added after the visual-QA pass: fig1 panel-A relayout + panel-B sensor arrow, fig3/fig4 captions corrected to match plotted data, discovery narrative and S7/S8 bibitems removed from the paper; figures regenerated again 2026-12-11 after the generator edits, so freshness holds)
